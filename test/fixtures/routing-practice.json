@@ -1,0 +1,139 @@
+{
+  "type": "architecture",
+  "title": "Practice project: LLM gateway + agent journal",
+  "subtitle": "Routing regression fixture",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Client or team",
+      "group": "Entry"
+    },
+    {
+      "id": "g",
+      "label": "Gateway API",
+      "group": "Entry"
+    },
+    {
+      "id": "a",
+      "label": "Auth + scopes",
+      "group": "Entry"
+    },
+    {
+      "id": "rl",
+      "label": "Rate limit + budget",
+      "group": "Budget & cache"
+    },
+    {
+      "id": "sc",
+      "label": "Semantic cache hit?",
+      "group": "Budget & cache"
+    },
+    {
+      "id": "rt",
+      "label": "Router + judge gate",
+      "group": "Router"
+    },
+    {
+      "id": "p1",
+      "label": "Provider A",
+      "group": "Providers & response"
+    },
+    {
+      "id": "p2",
+      "label": "Provider B + breaker",
+      "group": "Providers & response"
+    },
+    {
+      "id": "s",
+      "label": "Settle usage + audit",
+      "group": "Providers & response"
+    },
+    {
+      "id": "r",
+      "label": "Return response",
+      "group": "Providers & response"
+    },
+    {
+      "id": "j",
+      "label": "Journal: task+step",
+      "group": "Journal"
+    },
+    {
+      "id": "ag",
+      "label": "Agent runner",
+      "group": "Agent"
+    },
+    {
+      "id": "t",
+      "label": "Tools + idem. key",
+      "group": "Agent"
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "g"
+    },
+    {
+      "from": "g",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "rl",
+      "label": "reserve"
+    },
+    {
+      "from": "rl",
+      "to": "sc"
+    },
+    {
+      "from": "sc",
+      "to": "r",
+      "label": "hit"
+    },
+    {
+      "from": "sc",
+      "to": "rt",
+      "label": "miss"
+    },
+    {
+      "from": "rt",
+      "to": "p1"
+    },
+    {
+      "from": "rt",
+      "to": "p2",
+      "label": "fallback"
+    },
+    {
+      "from": "p1",
+      "to": "s"
+    },
+    {
+      "from": "p2",
+      "to": "s"
+    },
+    {
+      "from": "s",
+      "to": "r"
+    },
+    {
+      "from": "g",
+      "to": "ag"
+    },
+    {
+      "from": "ag",
+      "to": "t"
+    },
+    {
+      "from": "ag",
+      "to": "j",
+      "label": "started/done"
+    },
+    {
+      "from": "t",
+      "to": "j"
+    }
+  ]
+}
