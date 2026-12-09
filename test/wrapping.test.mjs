@@ -87,6 +87,11 @@ test('a CJK label is measured at double width', () => {
   assert.equal(card.w, 51 + 10 * 8.3);
 });
 
+test('a family-emoji card label is measured as one wide cluster, not stretched', () => {
+  const svg = render(graphModel([{ id: 'a', label: '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466} Team', group: 'One' }, { id: 'b', label: 'B', group: 'Two' }]));
+  assert.equal(textLengthOf(findBlock(svg, 'Team').lines[0]), 58.1);
+});
+
 test('a long title wraps to two lines, pushes content down and stays inside the panel', () => {
   const title = 'Quarterly platform reliability and delivery review across every regional business unit';
   const nodes = [{ id: 'a', label: 'A', group: 'One' }, { id: 'b', label: 'B', group: 'Two' }];
@@ -103,6 +108,17 @@ test('a title beyond two lines ends with an ellipsis', () => {
   const block = textBlocks(render({ type: 'chart', title: 'word '.repeat(60).trim(), items: [{ label: 'A', value: 1 }] })).find(entry => entry.size === 34);
   assert.equal(block.lines.length, 2);
   assert.ok(block.lines[1].content.endsWith('…'));
+});
+
+test('an all-caps title is pinned so a wide font stays inside the panel', () => {
+  const svg = render({ type: 'chart', title: 'W'.repeat(120), items: [{ label: 'A', value: 1 }] });
+  const block = textBlocks(svg).find(entry => entry.size === 34);
+  assert.equal(block.lines.length, 2);
+  for (const line of block.lines) {
+    const width = Number.isFinite(textLengthOf(line)) ? textLengthOf(line) : [...line.content].length * 19;
+    assert.ok(line.x + width <= 1136, `${line.content} ends at ${line.x + width}`);
+  }
+  assert.ok(block.lines.every(line => Number.isFinite(textLengthOf(line))));
 });
 
 test('a long subtitle wraps to two lines and shifts the content', () => {
@@ -160,8 +176,11 @@ test('roadmap labels and details wrap inside the 892px column', () => {
   assert.equal(detailBlock.lines.length, 2);
   for (const line of labelBlock.lines) assert.ok(rightEdge(line, 8.9) <= 1050, line.content);
   for (const line of detailBlock.lines) assert.ok(rightEdge(line, 7.2) <= 1050, line.content);
+  const ruleY = Number(svg.match(/<line x1="126" y1="([\d.]+)"/)[1]);
+  for (const line of labelBlock.lines) assert.ok(line.y < ruleY, `baseline ${line.y} is not above the rule at ${ruleY}`);
+  assert.ok(detailBlock.lines[0].y > ruleY);
   const circleYs = [...svg.matchAll(/<circle cx="126" cy="([\d.]+)"/g)].map(match => Number(match[1]));
-  assert.equal(circleYs[1] - circleYs[0], 47 + 20 + 17);
+  assert.equal(circleYs[1] - circleYs[0], 47 + 17);
 });
 
 test('matrix text stays inside its card and long labels are limited to two lines', () => {
@@ -174,6 +193,7 @@ test('matrix text stays inside its card and long labels are limited to two lines
   assert.ok(labelBlock.lines[1].content.endsWith('…'));
   for (const line of allLines(svg).filter(entry => entry.x === cardX + 25)) assert.ok(rightEdge(line, line.size === 16 ? 8.9 : 7.2) <= cardX + 405, line.content);
   assert.equal(Number(first[3]), 35 + 2 * 20 + 3 * 17 + 20);
+  assert.ok(svg.includes('<g><title>R&amp;D programme:'));
 });
 
 test('short single-line labels render exactly as before', () => {
@@ -215,6 +235,30 @@ test('a chart detail beside a short bar stays unclamped when it fits', () => {
   const [line] = findBlock(svg, 'ABC').lines;
   assert.equal(line.x, 315 + 350);
   assert.ok(Number.isNaN(textLengthOf(line)));
+});
+
+test('a truncated chart detail keeps the full text in an escaped title', () => {
+  const detail = `R&D <b>"quoted"</b> ${'word '.repeat(80)}`.trim();
+  const svg = chartSvg([{ label: 'A', value: 10, detail }]);
+  assert.ok(findBlock(svg, 'R&D').lines.at(-1).content.endsWith('…'));
+  const title = svg.match(/<g><title>([^]*?)<\/title>/)[1];
+  assert.doesNotMatch(title, /[<>"']/);
+  assert.ok(title.startsWith('R&amp;D &lt;b&gt;&quot;quoted&quot;&lt;/b&gt;'));
+});
+
+test('an all-caps chart label and roadmap row are pinned inside their columns', () => {
+  const chart = chartSvg([{ label: 'W'.repeat(40), value: 10 }, { label: 'B', value: 5 }]);
+  for (const line of findBlock(chart, 'WW').lines) {
+    const width = Number.isFinite(textLengthOf(line)) ? textLengthOf(line) : [...line.content].length * 7.75;
+    assert.ok(line.x + width <= 288, `chart label ends at ${line.x + width}`);
+  }
+  const label = 'W'.repeat(301);
+  const roadmap = render({ type: 'roadmap', title: 'Plan', items: [{ label, detail: 'Later' }, { label: 'Next', detail: 'Soon' }] });
+  for (const line of findBlock(roadmap, 'WW').lines) {
+    const width = Number.isFinite(textLengthOf(line)) ? textLengthOf(line) : [...line.content].length * 8.9;
+    assert.ok(line.x + width <= 1050, `roadmap label ends at ${line.x + width}`);
+  }
+  assert.ok(roadmap.includes(`<g><title>${label}</title>`));
 });
 
 test('a whitespace-only subtitle does not shift the content', () => {
