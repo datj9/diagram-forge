@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { document, listThemes, render, supportedTypes, validate } from '../lib/forge.mjs';
 import { cardRects } from './support/svg.mjs';
@@ -124,9 +125,13 @@ test('edges that go backward or up a column stay outside card interiors', () => 
   const backward = paths[0].match(/-?[\d.]+/g).map(Number);
   assert.equal(backward[0], cardC.x, 'backward edge leaves the left side of the source');
   assert.equal(backward[backward.length - 2], cardA.x + cardA.w, 'backward edge enters the right side of the target');
-  assert.match(paths[1], /^M[\d.]+ [\d.]+ H[\d.]+ V[\d.]+ H[\d.]+$/);
-  const channelX = Number(paths[1].match(/ H([\d.]+) V/)[1]);
+  const upward = paths[1].match(/-?[\d.]+/g).map(Number);
+  let channelX = null;
+  for (let index = 2; index < upward.length; index += 2) {
+    if (upward[index] === upward[index - 2] && upward[index + 1] !== upward[index - 1]) channelX = upward[index];
+  }
   assert.ok(channelX > cardA.x + cardA.w && channelX > cardB.x + cardB.w, 'upward same-column edge runs beside the column');
+  assert.match(paths[1], / Q/, 'same-column channel uses the rounded elbow');
 });
 
 test('edge labels carry a halo and fonts have generic fallbacks', () => {
@@ -212,4 +217,117 @@ test('huge chart values scale to finite bar widths', () => {
 
 test('standalone svg carries xml:lang', () => {
   assert.match(render({ type: 'chart', title: 'T', items: [{ label: 'A', value: 1 }] }, { lang: 'fr' }), /xml:lang="fr"/);
+});
+
+const edgePoints = svg => [...svg.matchAll(/<path d="(M[^"]+)"[^>]*marker-end/g)].map(([, d]) => {
+  const points = [];
+  let x, y;
+  for (const segment of d.match(/[MLQHV][^MLQHV]+/g)) {
+    const values = segment.slice(1).match(/-?[\d.]+/g).map(Number);
+    if (segment[0] === 'H') x = values[0]; else if (segment[0] === 'V') y = values[0]; else [x, y] = values.slice(-2);
+    points.push([x, y]);
+  }
+  return points;
+});
+
+const crowded = {
+  type: 'architecture', title: 'Crowded',
+  nodes: [
+    { id: 'a', label: 'Cổ điển: 02,03,04,07,06,05,01', group: 'One' }, { id: 'b', label: 'Second wide card label here', group: 'One' },
+    { id: 'c', label: '14 Idempotency + journal', group: 'Two' }, { id: 'd', label: 'AI: 09–13, 15, 16', group: 'Two' },
+    { id: 'e', label: '19 Cheat sheet toàn cảnh', group: 'Three' }, { id: 'f', label: 'Mock, flashcards, project', group: 'Four' }
+  ],
+  edges: [{ from: 'a', to: 'c' }, { from: 'b', to: 'c' }, { from: 'c', to: 'd' }, { from: 'd', to: 'e' }, { from: 'c', to: 'e' }, { from: 'a', to: 'f' }, { from: 'f', to: 'b', label: 'back' }]
+};
+
+test('wide cards keep a real gutter and the canvas grows instead of crowding', () => {
+  const svg = render(crowded);
+  const cards = cardRects(svg);
+  for (const left of cards) for (const right of cards) {
+    if (right.x > left.x) assert.ok(right.x - (left.x + left.w) >= 24, `gutter ${right.x - left.x - left.w}`);
+  }
+  const width = Number(svg.match(/<svg [^>]*width="(\d+)"/)[1]);
+  assert.ok(cards.every(card => card.x + card.w <= width - 40), 'cards stay inside the panel');
+});
+
+test('every arrow ends on a straight run long enough to align its head', () => {
+  for (const points of edgePoints(render(crowded))) {
+    const [[px, py], [ex, ey]] = points.slice(-2);
+    assert.ok(px === ex || py === ey, `final segment is axis-aligned: ${points}`);
+    assert.ok(Math.hypot(ex - px, ey - py) >= 14, `final segment long enough: ${points}`);
+  }
+});
+
+test('arrowheads never stack and edges never cross an unrelated card', () => {
+  const svg = render(crowded);
+  const cards = cardRects(svg);
+  const all = edgePoints(svg);
+  const heads = all.map(points => points.at(-1).join(','));
+  assert.equal(new Set(heads).size, heads.length, 'one arrowhead per end point');
+  const inside = (card, [x, y]) => x > card.x + 1 && x < card.x + card.w - 1 && y > card.y + 1 && y < card.y + card.h - 1;
+  for (const points of all) {
+    const dense = points.slice(1).flatMap((point, index) => Array.from({ length: 21 }, (_, step) => [points[index][0] + (point[0] - points[index][0]) * step / 20, points[index][1] + (point[1] - points[index][1]) * step / 20]));
+    for (const card of cards) {
+      const touchesEnd = [points[0], points.at(-1)].some(([x, y]) => x >= card.x - 3 && x <= card.x + card.w + 3 && y >= card.y - 3 && y <= card.y + card.h + 3);
+      if (!touchesEnd) assert.ok(!dense.some(point => inside(card, point)), `edge ${points} crosses card at ${card.x},${card.y}`);
+    }
+  }
+});
+
+test('cards in one column share a width so vertical arrows sit on every card centre line', () => {
+  const svg = render({ type: 'workflow', title: 'Column', nodes: [{ id: 'a', label: '20 API', group: 'G' }, { id: 'b', label: '08 Series nen tang', group: 'G' }, { id: 'c', label: 'Co dien: 02,03,04,07,06,05,01', group: 'G' }], edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }] });
+  const cards = cardRects(svg);
+  assert.equal(new Set(cards.map(card => card.w)).size, 1);
+  for (const points of edgePoints(svg)) assert.equal(points[0][0], cards[0].x + cards[0].w / 2);
+});
+
+test('an edge between facing ports with matching slots is drawn straight', () => {
+  const model = JSON.parse(readFileSync(new URL('./fixtures/routing-practice.json', import.meta.url), 'utf8'));
+  const runnerToJournal = model.edges.findIndex(edge => edge.from === 'ag' && edge.to === 'j');
+  const points = edgePoints(render(model))[runnerToJournal];
+  assert.equal(points.length, 2, `runner → journal is one straight segment: ${points}`);
+});
+
+const seeded = seed => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+function randomGraph(nodeCount, edgeCount, groupCount, seed = 7) {
+  const random = seeded(seed);
+  const nodes = Array.from({ length: nodeCount }, (_, i) => ({ id: `n${i}`, label: `Service number ${i}`, group: `G${i % groupCount}` }));
+  const edges = [];
+  while (edges.length < edgeCount) {
+    const from = Math.floor(random() * nodeCount), to = Math.floor(random() * nodeCount);
+    if (from !== to) edges.push({ from: `n${from}`, to: `n${to}`, label: edges.length % 3 ? undefined : 'calls' });
+  }
+  return { type: 'architecture', title: 'Random', nodes, edges };
+}
+
+test('dense graphs render in bounded time', () => {
+  for (const groups of [2, 4]) {
+    const started = performance.now();
+    render(randomGraph(150, 300, groups));
+    const elapsed = performance.now() - started;
+    assert.ok(elapsed < 6000, `150 nodes / 300 edges / ${groups} groups took ${elapsed.toFixed(0)}ms`);
+  }
+});
+
+test('arrowheads into one card side stay at least an arrowhead apart or share one head', () => {
+  const nodes = [{ id: 'hub', label: 'Hub', group: 'B' }, ...Array.from({ length: 12 }, (_, i) => ({ id: `s${i}`, label: `Source ${i}`, group: 'A' }))];
+  const svg = render({ type: 'architecture', title: 'Hub', nodes, edges: nodes.slice(1).map(node => ({ from: node.id, to: 'hub' })) });
+  const ys = [...new Set(edgePoints(svg).map(points => points.at(-1)[1]))].sort((p, q) => p - q);
+  for (let i = 1; i < ys.length; i++) assert.ok(ys[i] - ys[i - 1] >= 10, `heads ${ys[i - 1]} and ${ys[i]} overlap`);
+});
+
+test('detour lanes never cross group labels', () => {
+  const nodes = [['a', 'One'], ['b', 'Two'], ['c', 'Three'], ['a2', 'One'], ['b2', 'Two'], ['c2', 'Three']].map(([id, group]) => ({ id, label: id.toUpperCase(), group }));
+  const edges = [{ from: 'c', to: 'a' }, { from: 'c2', to: 'a2' }, { from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'a2', to: 'b2' }, { from: 'b2', to: 'c2' }, { from: 'c', to: 'a2' }];
+  const svg = render({ type: 'architecture', title: 'Labels', nodes, edges });
+  const labels = [...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*letter-spacing="1.4"[^>]*>([^<]+)</g)].map(([, x, y, text]) => ({ left: +x, right: +x + text.length * 9, top: +y - 11, bottom: +y + 4 }));
+  for (const points of edgePoints(svg)) {
+    for (let i = 1; i < points.length; i++) {
+      const [[x1, y1], [x2, y2]] = [points[i - 1], points[i]];
+      for (const box of labels) {
+        const hit = Math.min(x1, x2) < box.right && Math.max(x1, x2) > box.left && Math.min(y1, y2) < box.bottom && Math.max(y1, y2) > box.top;
+        assert.ok(!hit, `segment ${points[i - 1]} → ${points[i]} crosses a group label`);
+      }
+    }
+  }
 });
