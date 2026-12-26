@@ -1,0 +1,30 @@
+{
+  "type": "sankey",
+  "title": "Where a month of signups goes",
+  "subtitle": "Visitors by source, through signup, to the plan they chose",
+  "nodes": [
+    { "id": "search", "label": "Organic search" },
+    { "id": "ads", "label": "Paid ads" },
+    { "id": "referral", "label": "Referrals" },
+    { "id": "trial", "label": "Free trial" },
+    { "id": "demo", "label": "Sales demo" },
+    { "id": "starter", "label": "Starter plan" },
+    { "id": "team", "label": "Team plan" },
+    { "id": "enterprise", "label": "Enterprise plan" },
+    { "id": "lost", "label": "Did not convert" }
+  ],
+  "links": [
+    { "from": "search", "to": "trial", "value": 4200 },
+    { "from": "search", "to": "demo", "value": 380 },
+    { "from": "ads", "to": "trial", "value": 2600 },
+    { "from": "ads", "to": "demo", "value": 540 },
+    { "from": "referral", "to": "trial", "value": 1300 },
+    { "from": "referral", "to": "team", "value": 420 },
+    { "from": "trial", "to": "starter", "value": 2900 },
+    { "from": "trial", "to": "team", "value": 1450 },
+    { "from": "trial", "to": "lost", "value": 3750 },
+    { "from": "demo", "to": "enterprise", "value": 310 },
+    { "from": "demo", "to": "team", "value": 260 },
+    { "from": "demo", "to": "lost", "value": 350 }
+  ]
+}

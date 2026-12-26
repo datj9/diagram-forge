@@ -1,0 +1,122 @@
+{
+  "type": "quadrant",
+  "title": "Clustered priorities",
+  "xAxis": {
+    "low": "Cheap & quick",
+    "high": "Expensive and slow to deliver across every region",
+    "label": "Cost"
+  },
+  "yAxis": {
+    "low": "Little value to customers today",
+    "high": "High value",
+    "label": "Expected customer value"
+  },
+  "quadrants": [
+    "Do now",
+    "Plan & fund carefully with the steering group",
+    "Batch",
+    "Drop"
+  ],
+  "items": [
+    {
+      "label": "Payment retries 1",
+      "x": 0.62,
+      "y": 0.75
+    },
+    {
+      "label": "Bulk export for finance teams and external auditors everywhere 2",
+      "x": 0.706,
+      "y": 0.729
+    },
+    {
+      "label": "SSO 3",
+      "x": 0.711,
+      "y": 0.614
+    },
+    {
+      "label": "Regional hosting 4",
+      "x": 0.713,
+      "y": 0.66
+    },
+    {
+      "label": "R&D <labs> 5",
+      "x": 0.745,
+      "y": 0.629
+    },
+    {
+      "label": "Payment retries 6",
+      "x": 0.758,
+      "y": 0.626
+    },
+    {
+      "label": "Bulk export for finance teams and external auditors everywhere 7",
+      "x": 0.677,
+      "y": 0.745
+    },
+    {
+      "label": "SSO 8",
+      "x": 0.692,
+      "y": 0.701
+    },
+    {
+      "label": "Regional hosting 9",
+      "x": 0.71,
+      "y": 0.751
+    },
+    {
+      "label": "R&D <labs> 10",
+      "x": 0.758,
+      "y": 0.701
+    },
+    {
+      "label": "Payment retries 11",
+      "x": 0.658,
+      "y": 0.71
+    },
+    {
+      "label": "Bulk export for finance teams and external auditors everywhere 12",
+      "x": 0.745,
+      "y": 0.629
+    },
+    {
+      "label": "SSO 13",
+      "x": 0.748,
+      "y": 0.692
+    },
+    {
+      "label": "Regional hosting 14",
+      "x": 0.734,
+      "y": 0.67
+    },
+    {
+      "label": "R&D <labs> 15",
+      "x": 0.975,
+      "y": 0.234
+    },
+    {
+      "label": "Payment retries 16",
+      "x": 0.299,
+      "y": 0.561
+    },
+    {
+      "label": "Bulk export for finance teams and external auditors everywhere 17",
+      "x": 0.393,
+      "y": 0.664
+    },
+    {
+      "label": "SSO 18",
+      "x": 0.35,
+      "y": 0.688
+    },
+    {
+      "label": "Regional hosting 19",
+      "x": 0.581,
+      "y": 0.987
+    },
+    {
+      "label": "R&D <labs> 20",
+      "x": 0.516,
+      "y": 0.03
+    }
+  ]
+}

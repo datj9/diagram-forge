@@ -1,0 +1,224 @@
+{
+  "type": "er",
+  "title": "Lending schema & audit trail",
+  "subtitle": "Every cardinality, a self relation and long names",
+  "entities": [
+    {
+      "id": "applicant",
+      "label": "Applicant",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "national_id",
+          "type": "text",
+          "key": "UK"
+        },
+        {
+          "name": "full_legal_name_as_printed_on_identity_document",
+          "type": "character_varying(512)"
+        },
+        {
+          "name": "born_on",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "label": "Application",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "applicant_id",
+          "type": "bigint",
+          "key": "FK"
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "key": "FK"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(14,2)"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "document",
+      "label": "Document",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "application_id",
+          "type": "bigint",
+          "key": "FK"
+        },
+        {
+          "name": "kind"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "label": "Decision",
+      "attributes": [
+        {
+          "name": "application_id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "outcome",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "officer",
+      "label": "Loan officer",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "manager_id",
+          "type": "bigint",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "id": "audit",
+      "label": "Audit event <immutable> & regulatory retention record",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "officer_id",
+          "type": "bigint",
+          "key": "FK"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        }
+      ]
+    },
+    {
+      "id": "branch",
+      "label": "Branch",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "city",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "applicant",
+      "to": "application",
+      "label": "submits",
+      "cardinality": "1:0..N"
+    },
+    {
+      "from": "product",
+      "to": "application",
+      "cardinality": "1:N"
+    },
+    {
+      "from": "application",
+      "to": "document",
+      "label": "is supported by",
+      "cardinality": "1:1..N"
+    },
+    {
+      "from": "application",
+      "to": "decision",
+      "label": "ends in",
+      "cardinality": "1:0..1"
+    },
+    {
+      "from": "decision",
+      "to": "officer",
+      "label": "signed off by the responsible credit officer on duty",
+      "cardinality": "N:1"
+    },
+    {
+      "from": "officer",
+      "to": "officer",
+      "label": "manages",
+      "cardinality": "0..1:0..N"
+    },
+    {
+      "from": "application",
+      "to": "tag",
+      "cardinality": "N:M"
+    },
+    {
+      "from": "officer",
+      "to": "audit",
+      "label": "causes",
+      "cardinality": "1:0..M"
+    },
+    {
+      "from": "officer",
+      "to": "branch",
+      "label": "works at",
+      "cardinality": "1..N:1..M"
+    },
+    {
+      "from": "applicant",
+      "to": "branch",
+      "label": "prefers",
+      "cardinality": "N:0..1"
+    }
+  ]
+}

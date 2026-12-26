@@ -7,10 +7,10 @@ import { exportableFixture } from './support/export.mjs';
 import { readPdf } from './support/pdf.mjs';
 
 const KNOWN_ATTRIBUTES = {
-  rect: ['x', 'y', 'width', 'height', 'radius', 'fill', 'stroke', 'strokeWidth', 'dash'],
-  circle: ['cx', 'cy', 'r', 'fill', 'stroke', 'strokeWidth', 'dash'],
-  line: ['x1', 'y1', 'x2', 'y2', 'stroke', 'strokeWidth', 'dash'],
-  path: ['d', 'fill', 'stroke', 'strokeWidth', 'dash', 'arrow'],
+  rect: ['x', 'y', 'width', 'height', 'radius', 'fill', 'stroke', 'strokeWidth', 'dash', 'opacity'],
+  circle: ['cx', 'cy', 'r', 'fill', 'stroke', 'strokeWidth', 'dash', 'opacity'],
+  line: ['x1', 'y1', 'x2', 'y2', 'stroke', 'strokeWidth', 'dash', 'opacity'],
+  path: ['d', 'fill', 'stroke', 'strokeWidth', 'dash', 'opacity', 'arrow'],
   text: ['x', 'y', 'lines', 'lineLengths', 'lineHeight', 'anchor', 'font', 'size', 'weight', 'letterSpacing', 'fill', 'halo'],
   group: ['title', 'children']
 };
@@ -64,6 +64,13 @@ test('shapes take fill, stroke, width, dash and radius from the theme', async ()
   assert.match(content, /0 5 m\n9 5 l\n1 w\n/);
   const rounded = await draw(rect({ x: 0, y: 0, width: 30, height: 40, radius: 'card', fill: 'panel' }));
   assert.match(rounded.content, /13 0 m\n/);
+});
+
+test('opacity is applied to one shape and does not leak into the next', async () => {
+  const { content, dictionaries } = await draw(path({ d: 'M0 0 L10 0 L10 10 Z', fill: 'accent', opacity: 0.38 }), rect({ x: 0, y: 0, width: 5, height: 5, fill: 'ink' }));
+  assert.match(dictionaries.join('\n'), /\/ca 0\.38/);
+  assert.equal([...content.matchAll(/ gs$/gm)].length, 1);
+  assert.match(content, /q\n[^]*? gs\n[^]*?f\nQ\n/);
 });
 
 test('empty shapes paint nothing', async () => {

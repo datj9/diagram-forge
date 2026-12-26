@@ -1,0 +1,26 @@
+{
+  "type": "class",
+  "title": "Notification service classes",
+  "subtitle": "One dispatcher, interchangeable channels",
+  "classes": [
+    { "id": "channel", "label": "Channel", "stereotype": "interface", "methods": ["+ send(message: Message): Receipt", "+ supports(recipient: Recipient): boolean"] },
+    { "id": "base", "label": "HttpChannel", "stereotype": "abstract", "attributes": ["# endpoint: URL", "# timeoutMs: number"], "methods": ["# post(body: string): Response"] },
+    { "id": "email", "label": "EmailChannel", "attributes": ["- sender: string"], "methods": ["+ send(message: Message): Receipt"] },
+    { "id": "sms", "label": "SmsChannel", "attributes": ["- shortCode: string"], "methods": ["+ send(message: Message): Receipt"] },
+    { "id": "log", "label": "LogChannel", "methods": ["+ send(message: Message): Receipt"] },
+    { "id": "dispatcher", "label": "Dispatcher", "attributes": ["- channels: Channel[]", "- retries: number"], "methods": ["+ dispatch(message: Message): Receipt[]"] },
+    { "id": "policy", "label": "RetryPolicy", "attributes": ["+ maxAttempts: number", "+ backoffMs: number"] },
+    { "id": "message", "label": "Message", "attributes": ["+ subject: string", "+ body: string"] },
+    { "id": "attachment", "label": "Attachment", "attributes": ["+ fileName: string", "+ bytes: Uint8Array"] }
+  ],
+  "relations": [
+    { "from": "base", "to": "channel", "kind": "implementation" },
+    { "from": "log", "to": "channel", "kind": "implementation" },
+    { "from": "email", "to": "base", "kind": "inheritance" },
+    { "from": "sms", "to": "base", "kind": "inheritance" },
+    { "from": "dispatcher", "to": "channel", "kind": "aggregation", "label": "uses 1..*" },
+    { "from": "dispatcher", "to": "policy", "kind": "composition", "label": "owns" },
+    { "from": "dispatcher", "to": "message", "kind": "dependency", "label": "delivers" },
+    { "from": "message", "to": "attachment", "kind": "composition", "label": "0..*" }
+  ]
+}
