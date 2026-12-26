@@ -1,19 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" lang="en" xml:lang="en" role="img" aria-labelledby="df-1yndqy0-title df-1yndqy0-desc">
-<title id="df-1yndqy0-title">Option comparison &amp; trade-offs</title><desc id="df-1yndqy0-desc">Owner&#39;s scores comparison diagram. Items: A; Owner&#39;s plan: best &amp; cheapest; No score yet; R&amp;D track.</desc>
-<rect x="0" y="0" width="1200" height="480" fill="#f7f4ed"/>
-<rect x="32" y="28" width="1136" height="424" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="504" viewBox="0 0 1200 504" lang="en" xml:lang="en" role="img" aria-labelledby="df-1703kyu-title df-1703kyu-desc">
+<title id="df-1703kyu-title">Option comparison &amp; trade-offs</title><desc id="df-1703kyu-desc">Owner&#39;s scores comparison diagram. Items: A; Owner&#39;s plan: best &amp; cheapest, Fast to adopt, Owner&#39;s team already runs it, Costs more once the number of regional business units passes ten; No score yet; R&amp;D track: Cheapest, Unproven &amp; unsupported.</desc>
+<rect x="0" y="0" width="1200" height="504" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1136" height="448" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
 <text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Option comparison &amp; trade-offs</text>
 <text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Owner&#39;s scores</text>
-<text x="102" y="203" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">A</text>
-<rect x="300" y="185" width="0" height="29" rx="0" fill="#126b5a"/>
-<text x="315" y="205" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">0</text>
-<text x="102" y="250" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Owner&#39;s plan</text>
-<rect x="300" y="232" width="700" height="29" rx="14" fill="#b4541f"/>
-<text x="1015" y="252" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">best &amp; cheapest</text>
-<text x="102" y="297" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">No score yet</text>
-<rect x="300" y="279" width="50" height="29" rx="14" fill="#7756b4"/>
-<text x="365" y="299" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">3</text>
-<text x="102" y="344" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">R&amp;D track</text>
-<rect x="300" y="326" width="283.3333333333333" height="29" rx="14" fill="#126b5a"/>
-<text x="598.3333333333333" y="346" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">17</text>
+<rect x="70" y="172" width="250" height="277" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<rect x="92" y="186" width="34" height="5" fill="#126b5a"/>
+<text x="92" y="211" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17211d">A</text>
+<text x="92" y="263" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#126b5a">0</text>
+<line x1="92" y1="306" x2="298" y2="306" stroke="#c9d0c5"/>
+<rect x="340" y="172" width="250" height="277" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<rect x="362" y="186" width="34" height="5" fill="#b4541f"/>
+<text x="362" y="211" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17211d">Owner&#39;s plan</text>
+<text x="362" y="263" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#b4541f">42</text>
+<text x="362" y="290" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">best &amp; cheapest</text>
+<line x1="362" y1="306" x2="568" y2="306" stroke="#c9d0c5"/>
+<circle cx="365" cy="326" r="3" fill="#b4541f"/>
+<text x="378" y="331" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">Fast to adopt</text>
+<circle cx="365" cy="350" r="3" fill="#b4541f"/>
+<text x="378" y="355" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d"><tspan x="378" textLength="180.0" lengthAdjust="spacingAndGlyphs">Owner&#39;s team already runs</tspan><tspan x="378" dy="17">it</tspan></text>
+<circle cx="365" cy="391" r="3" fill="#b4541f"/>
+<text x="378" y="396" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d"><tspan x="378" textLength="187.2" lengthAdjust="spacingAndGlyphs">Costs more once the number</tspan><tspan x="378" dy="17" textLength="187.2" lengthAdjust="spacingAndGlyphs">of regional business units</tspan><tspan x="378" dy="17">passes ten</tspan></text>
+<rect x="610" y="172" width="250" height="277" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
+<rect x="632" y="186" width="34" height="5" fill="#7756b4"/>
+<text x="632" y="211" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17211d">No score yet</text>
+<line x1="632" y1="306" x2="838" y2="306" stroke="#c9d0c5"/>
+<rect x="880" y="172" width="250" height="277" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<rect x="902" y="186" width="34" height="5" fill="#126b5a"/>
+<text x="902" y="211" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17211d">R&amp;D track</text>
+<text x="902" y="263" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#126b5a">17</text>
+<line x1="902" y1="306" x2="1108" y2="306" stroke="#c9d0c5"/>
+<circle cx="905" cy="326" r="3" fill="#126b5a"/>
+<text x="918" y="331" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">Cheapest</text>
+<circle cx="905" cy="350" r="3" fill="#126b5a"/>
+<text x="918" y="355" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">Unproven &amp; unsupported</text>
 </svg>

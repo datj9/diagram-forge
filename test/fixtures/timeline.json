@@ -9,7 +9,8 @@
     },
     {
       "label": "Owner's beta",
-      "date": "Mar 2026"
+      "date": "Mar 2026",
+      "detail": "Twenty invited teams & weekly feedback"
     },
     {
       "label": "R&D",
@@ -17,7 +18,12 @@
     },
     {
       "label": "GA",
-      "date": "Sep 2026"
+      "date": "Sep 2026",
+      "detail": "Public pricing, support rota and status page live"
+    },
+    {
+      "label": "Second region",
+      "date": "Q1 2027"
     }
   ]
 }

@@ -169,18 +169,23 @@ test('chart label room is 186px: a 25-char label (193.75px) wraps but would fit 
   assert.equal(findBlock(chartSvg([{ label: 'abcdefghijkl mnopqrstuv', value: 10 }, { label: 'B', value: 5 }]), 'abcdefghijkl').lines.length, 1);
 });
 
-test('roadmap labels and details wrap inside the 892px column', () => {
-  const svg = render({ type: 'roadmap', title: 'Plan', items: [{ label: 'Platform reliability, observability and incident response programme for every regional business unit and partner', detail: 'stabilise and measure '.repeat(10).trim() }, { label: 'Next', detail: 'Later' }] });
-  const [labelBlock, detailBlock] = textBlocks(svg).filter(block => block.size === 16 || block.size === 13).slice(0, 2);
-  assert.equal(labelBlock.lines.length, 2);
-  assert.equal(detailBlock.lines.length, 2);
-  for (const line of labelBlock.lines) assert.ok(rightEdge(line, 8.9) <= 1050, line.content);
-  for (const line of detailBlock.lines) assert.ok(rightEdge(line, 7.2) <= 1050, line.content);
-  const ruleY = Number(svg.match(/<line x1="126" y1="([\d.]+)"/)[1]);
-  for (const line of labelBlock.lines) assert.ok(line.y < ruleY, `baseline ${line.y} is not above the rule at ${ruleY}`);
-  assert.ok(detailBlock.lines[0].y > ruleY);
-  const circleYs = [...svg.matchAll(/<circle cx="126" cy="([\d.]+)"/g)].map(match => Number(match[1]));
-  assert.equal(circleYs[1] - circleYs[0], 47 + 17);
+const insideCard = (card, line, pxPerChar) => {
+  const width = Number.isFinite(textLengthOf(line)) ? textLengthOf(line) : [...line.content].length * pxPerChar;
+  return line.x >= card.x && line.x + width <= card.x + card.w && line.y > card.y && line.y < card.y + card.h;
+};
+
+test('roadmap labels and details wrap inside their card and the row grows with them', () => {
+  const long = { label: 'Platform reliability, observability and incident response programme for every regional business unit and partner', detail: 'stabilise and measure '.repeat(10).trim() };
+  const svg = render({ type: 'roadmap', title: 'Plan', items: [long, { label: 'Next', detail: 'Later' }] });
+  const [first, second] = cardRects(svg);
+  const labelBlock = findBlock(svg, 'Platform reliability'), detailBlock = findBlock(svg, 'stabilise');
+  assert.ok(labelBlock.lines.length >= 2 && detailBlock.lines.length >= 2);
+  for (const line of labelBlock.lines) assert.ok(insideCard(first, line, 8.9), line.content);
+  for (const line of detailBlock.lines) assert.ok(insideCard(first, line, 7.2), line.content);
+  assert.ok(detailBlock.lines[0].y > labelBlock.lines.at(-1).y);
+  assert.equal(first.h, second.h);
+  const [shortCard] = cardRects(render({ type: 'roadmap', title: 'Plan', items: [{ label: 'One', detail: 'Now' }, { label: 'Next', detail: 'Later' }] }));
+  assert.ok(first.h > shortCard.h);
 });
 
 test('matrix text stays inside its card and long labels are limited to two lines', () => {
@@ -254,10 +259,8 @@ test('an all-caps chart label and roadmap row are pinned inside their columns', 
   }
   const label = 'W'.repeat(301);
   const roadmap = render({ type: 'roadmap', title: 'Plan', items: [{ label, detail: 'Later' }, { label: 'Next', detail: 'Soon' }] });
-  for (const line of findBlock(roadmap, 'WW').lines) {
-    const width = Number.isFinite(textLengthOf(line)) ? textLengthOf(line) : [...line.content].length * 8.9;
-    assert.ok(line.x + width <= 1050, `roadmap label ends at ${line.x + width}`);
-  }
+  const [card] = cardRects(roadmap);
+  for (const line of findBlock(roadmap, 'WW').lines) assert.ok(insideCard(card, line, 8.9), line.content);
   assert.ok(roadmap.includes(`<g><title>${label}</title>`));
 });
 
@@ -268,8 +271,7 @@ test('a whitespace-only subtitle does not shift the content', () => {
   assert.equal(cardRects(render({ type: 'architecture', title: 'T', subtitle: 'short', nodes }))[0].y, 205);
 });
 
-test('a whitespace-only roadmap detail keeps the normal row pitch', () => {
-  const svg = render({ type: 'roadmap', title: 'Plan', items: [{ label: 'One', detail: ' '.repeat(300) }, { label: 'Two', detail: 'Later' }] });
-  const [first, second] = [...svg.matchAll(/<circle cx="126" cy="([\d.]+)"/g)].map(match => Number(match[1]));
-  assert.equal(second - first, 47);
+test('a whitespace-only roadmap detail takes no space', () => {
+  const heightWith = detail => cardRects(render({ type: 'roadmap', title: 'Plan', items: [{ label: 'One', detail }, { label: 'Two' }] }))[0].h;
+  assert.equal(heightWith(' '.repeat(300)), heightWith(undefined));
 });

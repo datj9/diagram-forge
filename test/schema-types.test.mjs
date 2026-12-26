@@ -13,7 +13,17 @@ const er = (relation, attributes) => ({ type: 'er', title: 'T', entities: [{ ...
 const uml = (relation, entry) => ({ type: 'class', title: 'T', classes: [{ ...pair[0], ...entry }, pair[1]], relations: [link({ kind: 'association', ...relation })] });
 const c4 = (node, extra) => ({ type: 'c4', title: 'T', level: 'context', nodes: [{ ...pair[0], kind: 'person', ...node }, { ...pair[1], kind: 'system' }], edges: [link()], ...extra });
 
+const graph = (type, node, edge) => ({ type, title: 'T', nodes: [{ ...pair[0], ...node }, pair[1]], edges: [link(edge)] });
+const list = (type, item, key = 'items') => ({ type, title: 'T', [key]: [{ label: 'A', ...item }] });
+
 const VALID = {
+  'workflow store step': graph('workflow', { kind: 'store' }),
+  'dataflow null kind': graph('dataflow', { kind: null }),
+  'sequence reply': graph('sequence', {}, { kind: 'reply' }),
+  'journey score': graph('journey', { score: 5 }),
+  'roadmap phase in rows': list('roadmap', { phase: 'Now' }, 'rows'),
+  'roadmap ignored bad rows': { ...list('roadmap'), rows: [{ phase: 1 }] },
+  'comparison points': list('comparison', { points: ['Fast', 2] }),
   'gantt days': gantt(),
   'gantt end and null days': gantt({ days: null, end: '2027-01-05' }),
   'gantt milestone': gantt({ days: null, milestone: true }),
@@ -30,6 +40,13 @@ const VALID = {
 };
 
 const INVALID = {
+  'workflow unknown kind': graph('workflow', { kind: 'sink' }),
+  'dataflow unknown kind': graph('dataflow', { kind: 'decision' }),
+  'sequence unknown kind': graph('sequence', {}, { kind: 'ask' }),
+  'journey score 6': graph('journey', { score: 6 }),
+  'roadmap numeric phase in series': list('roadmap', { phase: 1 }, 'series'),
+  'comparison nine points': list('comparison', { points: Array(9).fill('x') }),
+  'comparison points string': list('comparison', { points: 'fast' }),
   'gantt without tasks': { type: 'gantt', title: 'T', tasks: [] },
   'gantt end and days': gantt({ end: '2027-01-05' }),
   'gantt without length': gantt({ days: null }),

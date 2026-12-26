@@ -1,37 +1,49 @@
 {
   "type": "dataflow",
   "title": "Event pipeline",
-  "subtitle": "Six stages & one sink",
+  "subtitle": "Two sources & one sink",
   "nodes": [
     {
       "id": "a",
-      "label": "Ingest",
-      "group": "Source"
+      "label": "Click events",
+      "group": "Web",
+      "kind": "source"
+    },
+    {
+      "id": "p",
+      "label": "Partner export",
+      "group": "Partner",
+      "kind": "source"
     },
     {
       "id": "b",
-      "label": "Parse",
-      "group": "Decode"
+      "label": "Parse & dedupe",
+      "group": "Decode",
+      "kind": "process"
     },
     {
       "id": "c",
       "label": "Enrich",
-      "group": "Join"
+      "group": "Join",
+      "kind": "process"
+    },
+    {
+      "id": "e",
+      "label": "Event store",
+      "group": "Storage",
+      "kind": "store"
     },
     {
       "id": "d",
       "label": "Score",
-      "group": "Model"
-    },
-    {
-      "id": "e",
-      "label": "Store",
-      "group": "Sink"
+      "group": "Model",
+      "kind": "process"
     },
     {
       "id": "f",
-      "label": "R&D",
-      "group": "Owner's lab"
+      "label": "Owner's dashboard",
+      "group": "R&D",
+      "kind": "sink"
     }
   ],
   "edges": [
@@ -46,13 +58,23 @@
       "label": "rows"
     },
     {
+      "from": "p",
+      "to": "c",
+      "label": "accounts"
+    },
+    {
       "from": "c",
+      "to": "e",
+      "label": "sessions"
+    },
+    {
+      "from": "e",
       "to": "d",
       "label": "features"
     },
     {
       "from": "d",
-      "to": "e",
+      "to": "f",
       "label": "scores"
     },
     {
@@ -61,8 +83,8 @@
       "label": "export"
     },
     {
-      "from": "f",
-      "to": "a",
+      "from": "d",
+      "to": "e",
       "label": "feedback"
     }
   ]

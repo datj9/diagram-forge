@@ -31,12 +31,34 @@
     },
     {
       "from": 1,
+      "to": 1,
+      "label": "validate & sign"
+    },
+    {
+      "from": 1,
       "to": "sys"
     },
     {
       "from": "sys",
       "to": "x",
-      "label": "persist & ack"
+      "label": "persist the order, its payment & every shipping row in one transaction"
+    },
+    {
+      "from": "x",
+      "to": "sys",
+      "label": "ack",
+      "kind": "reply"
+    },
+    {
+      "from": "sys",
+      "to": 1,
+      "kind": "reply"
+    },
+    {
+      "from": 1,
+      "to": 0,
+      "label": "owner's receipt",
+      "kind": "reply"
     }
   ]
 }

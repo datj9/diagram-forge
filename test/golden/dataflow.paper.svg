@@ -1,43 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="578" viewBox="0 0 1200 578" lang="en" xml:lang="en" role="img" aria-labelledby="df-pphuj1-title df-pphuj1-desc">
-<title id="df-pphuj1-title">Event pipeline</title><desc id="df-pphuj1-desc">Six stages &amp; one sink dataflow diagram. Nodes: Ingest, Parse, Enrich, Score, Store, R&amp;D. Connections: Ingest → Parse (raw); Parse → Enrich (rows); Enrich → Score (features); Score → Store (scores); Store → R&amp;D (export); R&amp;D → Ingest (feedback).</desc>
-<defs><marker id="df-pphuj1-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1200" height="578" fill="#f7f4ed"/>
-<rect x="32" y="28" width="1136" height="522" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1561" height="480" viewBox="0 0 1561 480" lang="en" xml:lang="en" role="img" aria-labelledby="df-thizhk-title df-thizhk-desc">
+<title id="df-thizhk-title">Event pipeline</title><desc id="df-thizhk-desc">Two sources &amp; one sink dataflow diagram. Nodes: Click events (source), Partner export (source), Parse &amp; dedupe (process), Enrich (process), Event store (store), Score (process), Owner&#39;s dashboard (sink). Connections: Click events → Parse &amp; dedupe (raw); Parse &amp; dedupe → Enrich (rows); Partner export → Enrich (accounts); Enrich → Event store (sessions); Event store → Score (features); Score → Owner&#39;s dashboard (scores); Event store → Owner&#39;s dashboard (export); Score → Event store (feedback).</desc>
+<defs><marker id="df-thizhk-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1561" height="480" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1497" height="424" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
 <text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Event pipeline</text>
-<text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Six stages &amp; one sink</text>
-<text x="90" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#126b5a">SOURCE</text>
-<text x="360" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#b4541f">DECODE</text>
-<text x="630" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#7756b4">JOIN</text>
-<text x="900" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#126b5a">MODEL</text>
-<text x="90" y="430" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#b4541f">SINK</text>
-<text x="360" y="430" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#7756b4">OWNER&#39;S LAB</text>
-<path d="M222 234 L360 234" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-pphuj1-arrow)"/>
-<path d="M492 234 L630 234" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-pphuj1-arrow)"/>
-<path d="M762 224.3 L900 224.3" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-pphuj1-arrow)"/>
-<path d="M900 243.7 L839 243.7 Q831 243.7, 831 251.7 L831 278 Q831 286, 823 286 L290 286 Q282 286, 282 294 L282 466.3 Q282 474.3, 274 474.3 L222 474.3" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-pphuj1-arrow)"/>
-<path d="M222 493.7 L360 493.7" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-pphuj1-arrow)"/>
-<path d="M360 474.3 L299 474.3 Q291 474.3, 291 466.3 L291 251.7 Q291 243.7, 283 243.7 L222 243.7" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-pphuj1-arrow)"/>
-<rect x="90" y="205" width="132" height="58" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
-<circle cx="110" cy="234" r="6" fill="#126b5a"/>
-<text x="125" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="49.8" lengthAdjust="spacingAndGlyphs">Ingest</text>
-<rect x="360" y="205" width="132" height="58" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
-<circle cx="380" cy="234" r="6" fill="#b4541f"/>
-<text x="395" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="41.5" lengthAdjust="spacingAndGlyphs">Parse</text>
-<rect x="630" y="205" width="132" height="58" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
-<circle cx="650" cy="234" r="6" fill="#7756b4"/>
-<text x="665" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="49.8" lengthAdjust="spacingAndGlyphs">Enrich</text>
-<rect x="900" y="205" width="132" height="58" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
-<circle cx="920" cy="234" r="6" fill="#126b5a"/>
-<text x="935" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="41.5" lengthAdjust="spacingAndGlyphs">Score</text>
-<rect x="90" y="455" width="132" height="58" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
-<circle cx="110" cy="484" r="6" fill="#b4541f"/>
-<text x="125" y="489" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="41.5" lengthAdjust="spacingAndGlyphs">Store</text>
-<rect x="360" y="455" width="132" height="58" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
-<circle cx="380" cy="484" r="6" fill="#7756b4"/>
-<text x="395" y="489" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="24.9" lengthAdjust="spacingAndGlyphs">R&amp;D</text>
-<text x="291" y="227" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round" paint-order="stroke">raw</text>
-<text x="561" y="227" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round" paint-order="stroke">rows</text>
-<text x="831" y="217.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round" paint-order="stroke">features</text>
-<text x="556.5" y="279" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round" paint-order="stroke">scores</text>
-<text x="291" y="486.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round" paint-order="stroke">export</text>
-<text x="298" y="363" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round" paint-order="stroke">feedback</text>
+<text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Two sources &amp; one sink</text>
+<path d="M230.2,266 L294.9,266" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<path d="M443.1,266 L562.3,266" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<path d="M230.2,377 L454.1,377 Q463.1,377 463.1,368 L463.1,295 Q463.1,286 472.1,286 L562.3,286" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<path d="M694.3,266 L813.5,266" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<path d="M940.8,266 L1060,266" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<path d="M1192,266 L1317.4,266" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<path d="M940.8,248 L951.8,248 Q960.8,248 960.8,239 L960.8,205 Q960.8,196 969.8,196 L1203,196 Q1212,196 1212,205 L1212,237 Q1212,246 1221,246 L1305.6,246" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<path d="M1192,284 L1203,284 Q1212,284 1212,293 L1212,307 Q1212,316 1203,316 L723.3,316 Q714.3,316 714.3,307 L714.3,295 Q714.3,286 723.3,286 L813.5,286" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-thizhk-arrow)"/>
+<text x="72" y="232" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#126b5a">WEB</text>
+<path d="M70,241 L210.2,241 L230.2,266 L210.2,291 L70,291 Z" fill="#fffdf8" stroke="#126b5a" stroke-width="2" stroke-linejoin="round"/>
+<text x="143.4" y="271.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Click events</text>
+<text x="72" y="343" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#126b5a">PARTNER</text>
+<path d="M70,352 L210.2,352 L230.2,377 L210.2,402 L70,402 Z" fill="#fffdf8" stroke="#126b5a" stroke-width="2" stroke-linejoin="round"/>
+<text x="143.4" y="382.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Partner export</text>
+<text x="296.9" y="232" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#b4541f">DECODE</text>
+<rect x="294.9" y="241" width="148.2" height="50" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="369" y="271.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Parse &amp; dedupe</text>
+<text x="564.3" y="223" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#b4541f">JOIN</text>
+<rect x="562.3" y="232" width="132" height="68" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="628.3" y="271.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Enrich</text>
+<text x="815.5" y="223" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#7756b4">STORAGE</text>
+<path d="M813.5,241 A63.7,9 0 0 1 940.8,241 V291 A63.7,9 0 0 1 813.5,291 Z" fill="#fffdf8" stroke="#7756b4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M813.5,241 A63.7,9 0 0 0 940.8,241" fill="none" stroke="#7756b4" stroke-width="2" stroke-linejoin="round"/>
+<text x="877.2" y="275.8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Event store</text>
+<text x="1062" y="225" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#b4541f">MODEL</text>
+<rect x="1060" y="234" width="132" height="64" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="1126" y="271.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Score</text>
+<text x="1299.4" y="223" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#126b5a">R&amp;D</text>
+<path d="M1297.4,232 L1490.5,232 L1490.5,300 L1297.4,300 L1317.4,266 Z" fill="#fffdf8" stroke="#126b5a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1400.6" y="271.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="141.1" lengthAdjust="spacingAndGlyphs">Owner&#39;s dashboard</text>
+<rect x="239.2" y="256.5" width="30.7" height="19" fill="#fffdf8"/>
+<text x="254.6" y="270.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">raw</text>
+<rect x="485.9" y="256.5" width="37.6" height="19" fill="#fffdf8"/>
+<text x="504.7" y="270.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">rows</text>
+<rect x="472.1" y="276.5" width="65.2" height="19" fill="#fffdf8"/>
+<text x="504.7" y="290.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">accounts</text>
+<rect x="723.3" y="256.5" width="65.2" height="19" fill="#fffdf8"/>
+<text x="755.9" y="270.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">sessions</text>
+<rect x="969.8" y="256.5" width="65.2" height="19" fill="#fffdf8"/>
+<text x="1002.4" y="270.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">features</text>
+<rect x="1221" y="256.5" width="51.4" height="19" fill="#fffdf8"/>
+<text x="1246.7" y="270.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">scores</text>
+<rect x="1221" y="236.5" width="51.4" height="19" fill="#fffdf8"/>
+<text x="1246.7" y="250.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">export</text>
+<rect x="723.3" y="276.5" width="65.2" height="19" fill="#fffdf8"/>
+<text x="755.9" y="290.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">feedback</text>
 </svg>

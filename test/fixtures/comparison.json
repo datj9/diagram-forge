@@ -10,14 +10,23 @@
     {
       "label": "Owner's plan",
       "value": 42,
-      "detail": "best & cheapest"
+      "detail": "best & cheapest",
+      "points": [
+        "Fast to adopt",
+        "Owner's team already runs it",
+        "Costs more once the number of regional business units passes ten"
+      ]
     },
     {
       "label": "No score yet"
     },
     {
       "label": "R&D track",
-      "value": 17
+      "value": 17,
+      "points": [
+        "Cheapest",
+        "Unproven & unsupported"
+      ]
     }
   ]
 }

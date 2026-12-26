@@ -4,41 +4,76 @@
   "subtitle": "Owner's checklist",
   "nodes": [
     {
+      "id": "s0",
+      "label": "Start",
+      "group": "Author",
+      "kind": "start"
+    },
+    {
       "id": "s1",
       "label": "Draft",
-      "group": "Steps"
+      "group": "Author"
     },
     {
       "id": "s2",
-      "label": "Review",
-      "group": "Steps"
+      "label": "Automated checks & preview",
+      "group": "CI"
+    },
+    {
+      "id": "ok",
+      "label": "Approved?",
+      "group": "Reviewer",
+      "kind": "decision"
     },
     {
       "id": "s3",
       "label": "Sign-off",
-      "group": "Steps"
+      "group": "Reviewer"
     },
     {
-      "id": "ok",
-      "label": "OK",
-      "group": "Done"
+      "id": "ship",
+      "label": "Deploy to production",
+      "group": "CI"
+    },
+    {
+      "id": "end",
+      "label": "Done",
+      "group": "CI",
+      "kind": "end"
     }
   ],
   "edges": [
+    {
+      "from": "s0",
+      "to": "s1"
+    },
     {
       "from": "s1",
       "to": "s2",
       "label": "submit"
     },
     {
-      "from": "s1",
+      "from": "s2",
+      "to": "ok"
+    },
+    {
+      "from": "ok",
+      "to": "s1",
+      "label": "changes requested"
+    },
+    {
+      "from": "ok",
       "to": "s3",
-      "label": "fast & loose"
+      "label": "yes"
     },
     {
       "from": "s3",
-      "to": "ok",
+      "to": "ship",
       "label": "ship"
+    },
+    {
+      "from": "ship",
+      "to": "end"
     }
   ]
 }
