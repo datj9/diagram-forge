@@ -15,21 +15,31 @@
     },
     {
       "id": "c",
-      "label": "R&D",
+      "label": "R&D review",
       "group": "Settle"
     },
     {
       "id": "d",
-      "label": "Ok",
+      "label": "Open",
       "group": "Close"
     },
     {
-      "id": "e",
+      "id": "x",
+      "label": "Rejected",
+      "group": "Close"
+    },
+    {
+      "id": "z",
       "label": "Settlement reconciliation, ledger posting, regulatory reporting and archival of every completed payment batch overnight",
       "group": "Close"
     }
   ],
   "edges": [
+    {
+      "from": "d",
+      "to": "a",
+      "label": "submitted"
+    },
     {
       "from": "a",
       "to": "b",
@@ -43,12 +53,22 @@
     {
       "from": "c",
       "to": "d",
-      "label": "done"
+      "label": "next cycle"
     },
     {
-      "from": "d",
-      "to": "e",
+      "from": "a",
+      "to": "x",
+      "label": "declined"
+    },
+    {
+      "from": "c",
+      "to": "z",
       "label": "archive"
+    },
+    {
+      "from": "b",
+      "to": "a",
+      "label": "retry"
     }
   ]
 }

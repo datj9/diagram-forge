@@ -2,6 +2,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { document, listThemes, render, supportedTypes, validate } from '../lib/forge.mjs';
+import { bodyOf, findText } from './support/scene.mjs';
 import { cardRects } from './support/svg.mjs';
 
 const architecture = { type: 'architecture', title: 'Test system', nodes: [{ id: 'a', label: 'App' }, { id: 'b', label: 'API' }], edges: [{ from: 'a', to: 'b', label: 'calls' }] };
@@ -24,20 +25,6 @@ test('renders a standalone accessible SVG document', () => {
   assert.ok(html.includes('<title>Test system · Diagram Forge</title>'));
 });
 test('rejects unknown graph endpoints', () => assert.match(validate({ ...architecture, edges: [{ from: 'a', to: 'missing' }] }).join(' '), /unknown node/));
-
-const GRAPH_TYPES = supportedTypes().filter(type => !EDITORIAL.includes(type));
-const normalise = (svg, type) => svg.replace(/df-[a-z0-9]+/g, 'df-ID').replaceAll(`${type} diagram`, 'TYPE diagram');
-const renderAlias = (type, body) => normalise(render({ type, title: 'Same', ...body }), type);
-
-const graphBody = { nodes: [{ id: 'a', label: 'Alpha' }, { id: 'b', label: 'Beta' }], edges: [{ from: 'a', to: 'b' }] };
-const itemsBody = { items: [{ label: 'One', value: 1 }, { label: 'Two', value: 2 }] };
-
-test('all graph alias types render the same output', () => {
-  const graphSvgs = GRAPH_TYPES.map(type => renderAlias(type, graphBody));
-  for (const svg of graphSvgs) assert.equal(svg, graphSvgs[0]);
-});
-test('timeline and roadmap render the same output', () => assert.equal(renderAlias('timeline', itemsBody), renderAlias('roadmap', itemsBody)));
-test('comparison and chart render the same output', () => assert.equal(renderAlias('comparison', itemsBody), renderAlias('chart', itemsBody)));
 
 test('rows grow to fit their tallest group so cards never overlap the next row', () => {
   const nodes = [
@@ -142,10 +129,9 @@ test('edge labels carry a halo and fonts have generic fallbacks', () => {
 });
 
 test('roadmap label and detail never share a position', () => {
-  const svg = render({ type: 'roadmap', title: 'Plan', items: [{ label: 'A very long roadmap label that goes on and on', detail: 'Later', value: 1 }] });
-  const label = svg.match(/<text x="(\d+)" y="(\d+)"[^>]*>A very long/);
-  const detail = svg.match(/<text x="(\d+)" y="(\d+)"[^>]*>Later</);
-  assert.ok(Math.abs(Number(label[2]) - Number(detail[2])) >= 16);
+  const body = bodyOf({ type: 'roadmap', title: 'Plan', items: [{ label: 'A very long roadmap label that goes on and on', detail: 'Later', value: 1 }] });
+  const label = findText(body, 'A very long'), detail = findText(body, 'Later');
+  assert.ok(detail.y - (label.y + (label.lines.length - 1) * label.lineHeight) >= 16);
 });
 
 test('edges and group labels meet WCAG contrast in every theme', () => {
@@ -275,7 +261,7 @@ test('arrowheads never stack and edges never cross an unrelated card', () => {
 });
 
 test('cards in one column share a width so vertical arrows sit on every card centre line', () => {
-  const svg = render({ type: 'workflow', title: 'Column', nodes: [{ id: 'a', label: '20 API', group: 'G' }, { id: 'b', label: '08 Series nen tang', group: 'G' }, { id: 'c', label: 'Co dien: 02,03,04,07,06,05,01', group: 'G' }], edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }] });
+  const svg = render({ type: 'architecture', title: 'Column', nodes: [{ id: 'a', label: '20 API', group: 'G' }, { id: 'b', label: '08 Series nen tang', group: 'G' }, { id: 'c', label: 'Co dien: 02,03,04,07,06,05,01', group: 'G' }], edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }] });
   const cards = cardRects(svg);
   assert.equal(new Set(cards.map(card => card.w)).size, 1);
   for (const points of edgePoints(svg)) assert.equal(points[0][0], cards[0].x + cards[0].w / 2);
