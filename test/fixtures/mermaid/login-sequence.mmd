@@ -1,0 +1,27 @@
+%%{init: { "sequence": { "mirrorActors": false } } }%%
+sequenceDiagram
+    title Login with refresh tokens
+    autonumber
+    actor U as User
+    participant W as Web app
+    participant A as Auth<br/>service
+    participant D as Users DB
+
+    U->>+W: Enter credentials
+    W->>+A: POST /login
+    A->>D: SELECT user
+    D-->>A: row
+    alt password matches
+        A->>A: Sign JWT
+        A-->>-W: 200 tokens
+        W-->>U: Dashboard
+    else wrong password
+        A-->>W: 401
+        W--xU: Show error
+    end
+    Note over W,A: Access token lives 15 min
+    loop Every 14 minutes
+        W-)A: Refresh token
+        A--)W: New access token
+    end
+    deactivate W

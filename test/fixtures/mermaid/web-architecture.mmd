@@ -1,0 +1,46 @@
+---
+title: Online shop architecture
+config:
+  theme: forest
+---
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ffcc00' }}}%%
+flowchart LR
+    %% clients
+    subgraph clients["Client apps"]
+        web[Web app]
+        ios(iOS app)
+        android(Android app)
+    end
+
+    subgraph edge [Edge]
+        cdn{{CDN}}
+        gw[API Gateway<br/>rate limiting &amp; auth]
+    end
+
+    subgraph services[Services]
+        direction TB
+        orders[Order service]
+        catalog[Catalog service]
+        pay[[Payment service]]
+    end
+
+    subgraph data[Data]
+        pg[(PostgreSQL)]
+        redis[("Redis #quot;hot#quot; cache")]
+        kafka>Kafka topics]
+    end
+
+    web --> cdn --> gw
+    ios & android --> gw
+    gw -->|REST| orders
+    gw -->|GraphQL| catalog
+    orders -- charge card --> pay
+    orders ==> pg
+    catalog -.-> redis
+    orders -. order.created .-> kafka
+
+    classDef store fill:#f9f,stroke:#333,stroke-width:2px;
+    class pg,redis store
+    style gw fill:#bbf,stroke:#f66,stroke-width:2px,color:#fff
+    click gw "https://example.com/gateway; docs" "Open docs" _blank
+    linkStyle 0 stroke:#ff3,stroke-width:4px,color:red;

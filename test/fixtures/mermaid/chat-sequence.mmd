@@ -1,0 +1,17 @@
+sequenceDiagram
+    Alice->>John: Hello John, how are you?
+    John-->>Alice: Great!
+    Alice-)John: See you later!
+    box Aqua Support team
+        participant order-service as Orders & returns
+    end
+    John->>order-service: Where is my order #35;42?
+    order-service->John: On its way
+    par Alice to Bob
+        Alice->>Bob: Hi
+    and Alice to John
+        Alice->>John: Hi
+    end
+    rect rgb(191, 223, 255)
+        Bob<<->>Alice: Sync
+    end
