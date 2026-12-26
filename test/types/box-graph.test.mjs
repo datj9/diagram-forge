@@ -77,3 +77,11 @@ test('layoutWithElk repeats exactly, leaves its input alone and reports ELK erro
   const second = layoutWithElk(graph, { 'elk.algorithm': 'layered' });
   assert.deepEqual(first.children.map(({ x, y }) => [x, y]), second.children.map(({ x, y }) => [x, y]));
 });
+
+test('a group is at least as wide as its heading in both directions', () => {
+  const boxes = [{ width: 100, height: 60, group: 0 }, { width: 100, height: 60, group: null }];
+  for (const direction of ['RIGHT', 'DOWN']) {
+    const { groups: [group] } = layoutBoxGraph({ boxes, links: [{ source: 0, target: 1 }], groups: [{ width: 320, headroom: 70 }], directions: [direction], top: 172 });
+    assert.ok(group.width >= 320 && group.height < 320, `${direction}: ${group.width} x ${group.height}`);
+  }
+});

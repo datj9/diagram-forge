@@ -168,6 +168,7 @@ unknown ids, duplicates or cycles, so run `check` as well.
 - `sequence`: `edge.kind: "reply"` is dashed; a message may go to its own sender.
 - `journey`: `node.score` from 1 to 5; `group` is the phase.
 - `hierarchy`: the first edge into a node is its tree edge, later ones are dashed; no cycles.
+- Edge limits: `architecture` 300, `lifecycle` and `hierarchy` 1000; larger graphs take too long to lay out.
 - `timeline`: `item.date`. `roadmap`: `item.phase`, `item.date`. `comparison`: `item.points`.
 
 The other six have their own fields:

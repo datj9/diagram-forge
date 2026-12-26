@@ -154,10 +154,22 @@ test('nested subgraphs use the innermost group and links to subgraphs reach thei
   const { model, warnings } = importFixture('microservices-nested.mmd');
   assert.deepEqual(model.nodes.map(node => node.group), [undefined, 'AWS account', 'Private subnet', 'Private subnet', 'Storage', 'Storage']);
   assert.deepEqual(model.edges[0], { from: 'user', to: 'lb' });
-  assert.equal(model.edges.length, 9);
+  assert.equal(model.edges.length, 10);
   assert.ok(warnings.includes('line 2: the link to subgraph "cloud" is drawn to its first node "lb".'));
   assert.ok(warnings.includes('line 5: subgraph "Private subnet" is inside "AWS account"; only the innermost group is drawn.'));
-  assert.ok(warnings.includes('line 18: the link from "app1" to "app1" is not drawn: it starts and ends at the same node.'));
+  assert.ok(model.edges.some(({ from, to }) => from === 'app1' && to === 'app1'));
+});
+
+test('self-links survive where the type draws them and are named where it does not', () => {
+  const drawn = flow('A -->|retry| A', 'A --> B');
+  assert.deepEqual(drawn.model.edges, [{ from: 'A', to: 'A', label: 'retry' }, { from: 'A', to: 'B' }]);
+  assert.deepEqual(drawn.warnings, []);
+  assert.deepEqual(validate(drawn.model), []);
+  const decision = flow('A{ok?} --> A', 'A --> B');
+  assert.deepEqual(decision.model.edges, [{ from: 'A', to: 'B' }]);
+  assert.match(decision.warnings.join(' '), /"A" to "A" is not drawn: it starts and ends at the same node/);
+  const viaSubgraph = flow('subgraph S', 'A', 'end', 'S --> A', 'A --> B');
+  assert.deepEqual(viaSubgraph.model.edges, [{ from: 'A', to: 'B' }]);
 });
 
 test('a node first linked outside joins the subgraph that later lists it', () => {

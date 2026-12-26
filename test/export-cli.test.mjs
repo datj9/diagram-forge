@@ -1,8 +1,11 @@
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { renderPdf, renderPng } from '../lib/forge.mjs';
 import { cliPath, exportableFixture, pngSize, runNode } from './support/export.mjs';
 
@@ -99,4 +102,14 @@ test('undrawable text and missing packages exit 1 before a directory is made', (
   }
   assert.equal(existsSync(join(directory, 'nested')), false);
   assert.equal(runCli(['render', modelPath, join(directory, 'out.svg')], { blockedPackages: ['@resvg/resvg-js', 'pdfkit'] }).status, 0);
+});
+
+test('a reader that closes stdout early does not cause a stack trace', async () => {
+  const child = spawn(process.execPath, [cliPath, 'render', fileURLToPath(new URL('./fixtures/architecture.json', import.meta.url)), '-', '--format', 'png', '--scale', '4']);
+  let stderr = '';
+  child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
+  child.stdout.destroy();
+  const [status] = await once(child, 'close');
+  assert.equal(stderr, '');
+  assert.equal(status, 0);
 });

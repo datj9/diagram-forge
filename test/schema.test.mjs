@@ -68,6 +68,11 @@ const INVALID = {
   'negative value': chart({ items: [{ value: -1 }] }),
   'string value': chart({ items: [{ value: '5' }] }),
   'bad rows after null items': chart({ items: null, rows: [{ value: -1 }] }),
+  'boolean title': graph({ title: true }),
+  'object subtitle': graph({ subtitle: { text: 'x' } }),
+  'object edge label': withEdge({ from: 'a', to: 'b', label: { text: 'x' } }),
+  'boolean item detail': chart({ items: [{ detail: true }] }),
+  'too many edges': graph({ edges: Array(301).fill({ from: 'a', to: 'b' }) }),
   'null series': chart({ items: undefined, series: null })
 };
 
@@ -99,12 +104,6 @@ test('rules the schema cannot express are left to validate and named in the desc
     assert.ok(accepts(model));
   }
   assert.match(modelSchema().description, /existing node ids.*unique.*same node.*cycles/);
-});
-
-test('display text is the one place the schema is stricter', () => {
-  assert.deepEqual(validate(graph({ title: true })), []);
-  assert.equal(accepts(graph({ title: true })), false);
-  assert.match(modelSchema().description, /stricter than the command in one way: display text/);
 });
 
 for (const { file, text } of [...readDirectory('./fixtures/', '.json'), ...readDirectory('../examples/', '.json')]) {

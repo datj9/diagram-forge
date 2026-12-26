@@ -328,3 +328,36 @@ test('detour lanes never cross group labels', () => {
     }
   }
 });
+
+test('display text of the wrong type is reported, never drawn or thrown', () => {
+  const hostile = { toString: 1 };
+  const nodes = [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }];
+  const graph = { type: 'architecture', title: 't', nodes };
+  for (const value of [hostile, { text: 'x' }, ['x'], true]) {
+    assert.deepEqual(validate({ ...graph, title: value }), ['A title is required.']);
+    assert.deepEqual(validate({ ...graph, subtitle: value }), ['model.subtitle must be text.']);
+    assert.deepEqual(validate({ ...graph, edges: [{ from: 'a', to: 'b', label: value }] }), ['edges[0].label must be text.']);
+    for (const key of ['label', 'name', 'detail', 'date']) assert.deepEqual(validate({ type: 'timeline', title: 't', items: [{ [key]: value }] }), [`items[0].${key} must be text.`]);
+    assert.deepEqual(validate({ type: 'gantt', title: 't', tasks: [{ id: 'a', label: 'A', days: 1, after: value }] }), ['tasks[0].after must be the id of another task.']);
+  }
+  assert.match(validate({ ...graph, type: hostile }).join(' '), /^Unsupported type \(not text\)/);
+  assert.deepEqual(validate({ ...graph, subtitle: '', edges: [{ from: 'a', to: 'b', label: null }] }), []);
+});
+
+test('graphs too dense to lay out in reasonable time are refused with the limit', () => {
+  const nodes = Array.from({ length: 50 }, (_, id) => ({ id, label: `N${id}` }));
+  const pairs = nodes.flatMap(({ id: from }) => nodes.filter(({ id }) => id > from).map(({ id: to }) => ({ from, to })));
+  for (const [type, limit] of [['architecture', 300], ['lifecycle', 1000], ['hierarchy', 1000]]) {
+    const model = count => ({ type, title: 't', nodes, edges: pairs.slice(0, count) });
+    assert.deepEqual(validate(model(limit)), [], type);
+    assert.deepEqual(validate(model(limit + 1)), [`${type} supports at most ${limit} edges, got ${limit + 1}.`]);
+  }
+});
+
+test('characters XML forbids are left out of SVG and HTML', () => {
+  const model = { ...architecture, title: 'a\u0001b\ud83dc\uffffd \u{1f600}\u00e9' };
+  for (const markup of [render(model), document(model)]) {
+    assert.ok(markup.includes('abcd \u{1f600}\u00e9</title>'));
+    assert.doesNotMatch(markup, /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|\p{Surrogate}/u);
+  }
+});

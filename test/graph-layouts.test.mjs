@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { render, validate } from '../lib/forge.mjs';
+import { buildScene, render, validate } from '../lib/forge.mjs';
 import { dependencyDepths, findCycle, longestCycle } from '../lib/layout/ordering.mjs';
 import { arrowsOf, bodyOf, connectorsOf, extentsOf, findText, isInside, overlap, samplePath, shapesOf, textsOf } from './support/scene.mjs';
 
@@ -281,4 +281,24 @@ test('large graphs render in bounded time for every type', () => {
 test('fixtures use the new optional fields', () => {
   const fixture = type => readFileSync(new URL(`./fixtures/${type}.json`, import.meta.url), 'utf8');
   for (const [type, field] of [['sequence', '"reply"'], ['workflow', '"decision"'], ['dataflow', '"store"'], ['journey', '"score"'], ['roadmap', '"phase"'], ['comparison', '"points"']]) assert.ok(fixture(type).includes(field), type);
+});
+
+test('labels on extra hierarchy edges stay inside the panel', () => {
+  let seed = 11;
+  const random = limit => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return Math.floor(seed / 2147483648 * limit);
+  };
+  const labels = ['calls', 'sends the monthly statement to', 'approves and forwards the request'];
+  for (let round = 0; round < 600; round++) {
+    const count = 4 + random(36);
+    const nodes = Array.from({ length: count }, (_, id) => node(id, { label: `${labels[random(3)]} ${id}` }));
+    const tree = nodes.slice(1).map(({ id }) => edge(random(id), id, { label: labels[random(3)] }));
+    const extras = Array.from({ length: 5 }, () => [random(count), random(count)]).filter(([from, to]) => from < to).map(([from, to]) => edge(from, to, { label: labels[random(3)] }));
+    const { elements } = buildScene(model('hierarchy', nodes, [...tree, ...extras]));
+    const panel = elements[1];
+    for (const { x, width } of elements.filter(({ kind, fill, stroke }) => kind === 'rect' && fill === 'panel' && !stroke)) {
+      assert.ok(x >= panel.x && x + width <= panel.x + panel.width, `round ${round}: label ${x}..${x + width}, panel ${panel.x}..${panel.x + panel.width}`);
+    }
+  }
 });

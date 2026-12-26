@@ -179,6 +179,12 @@ async function main() {
   console.log(`✓ Wrote ${outputPath} (${model.type}, ${theme})`);
 }
 
+// A reader such as `head` may close the pipe early; that is not a failure.
+process.stdout.on('error', error => {
+  if (error.code !== 'EPIPE') throw error;
+  process.exit();
+});
+
 try {
   await main();
 } catch (error) {
