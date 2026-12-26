@@ -4,15 +4,41 @@
   "private": false,
   "type": "module",
   "description": "A deterministic, polished diagram compiler for many visual types.",
-  "keywords": ["diagram", "svg", "compiler", "architecture", "roadmap", "timeline", "deterministic", "cli"],
+  "keywords": [
+    "diagram",
+    "svg",
+    "compiler",
+    "architecture",
+    "roadmap",
+    "timeline",
+    "deterministic",
+    "cli"
+  ],
   "author": "Dat Nguyen",
-  "repository": { "type": "git", "url": "git+https://github.com/datj9/diagram-forge.git" },
-  "bugs": { "url": "https://github.com/datj9/diagram-forge/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datj9/diagram-forge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/datj9/diagram-forge/issues"
+  },
   "homepage": "https://github.com/datj9/diagram-forge#readme",
   "main": "./lib/forge.mjs",
-  "exports": { ".": "./lib/forge.mjs", "./package.json": "./package.json" },
-  "bin": { "diagram-forge": "./bin/diagram-forge.mjs" },
-  "files": ["bin", "lib", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "exports": {
+    ".": "./lib/forge.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "diagram-forge": "./bin/diagram-forge.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "assets"
+  ],
   "scripts": {
     "test": "node --test",
     "test:update-golden": "node scripts/update-golden.mjs",
@@ -21,5 +47,20 @@
     "check": "node bin/diagram-forge.mjs check examples/product-architecture.json"
   },
   "license": "MIT",
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "d3-hierarchy": "3.1.3",
+    "d3-sankey": "0.12.3",
+    "elkjs": "0.12.2"
+  },
+  "optionalDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "pdfkit": "0.21.0"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "opentype.js": "2.0.2"
+  }
 }

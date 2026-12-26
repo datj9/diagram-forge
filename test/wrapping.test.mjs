@@ -198,7 +198,7 @@ test('matrix text stays inside its card and long labels are limited to two lines
 
 test('short single-line labels render exactly as before', () => {
   const svg = render(graphModel([{ id: 'a', label: 'Web App', group: 'One' }, { id: 'b', label: 'API', group: 'Two' }]));
-  assert.match(svg, /<text x="125" y="\d+" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#17211d" font-weight="700" textLength="58.1" lengthAdjust="spacingAndGlyphs">Web App<\/text>/);
+  assert.match(svg, /<text x="125" y="\d+" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d" textLength="58.1" lengthAdjust="spacingAndGlyphs">Web App<\/text>/);
 });
 
 
