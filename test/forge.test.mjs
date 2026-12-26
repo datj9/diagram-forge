@@ -16,7 +16,7 @@ const contrast = (first, second) => {
   return (lighter + 0.05) / (darker + 0.05);
 };
 
-test('supports the promised visual vocabulary', () => assert.deepEqual(supportedTypes(), ['architecture', 'dataflow', 'workflow', 'sequence', 'lifecycle', 'timeline', 'roadmap', 'hierarchy', 'journey', 'comparison', 'matrix', 'chart']));
+test('supports the promised visual vocabulary', () => assert.deepEqual(supportedTypes(), ['architecture', 'dataflow', 'workflow', 'sequence', 'lifecycle', 'timeline', 'roadmap', 'hierarchy', 'journey', 'comparison', 'matrix', 'chart', 'gantt', 'quadrant', 'sankey', 'er', 'class', 'c4']));
 test('renders a standalone accessible SVG document', () => {
   const html = document(architecture, { theme: 'midnight' });
   assert.match(html, /<!doctype html>/);
@@ -25,7 +25,8 @@ test('renders a standalone accessible SVG document', () => {
 });
 test('rejects unknown graph endpoints', () => assert.match(validate({ ...architecture, edges: [{ from: 'a', to: 'missing' }] }).join(' '), /unknown node/));
 
-const GRAPH_TYPES = supportedTypes().filter(type => !EDITORIAL.includes(type));
+const OWN_MODEL = ['gantt', 'quadrant', 'sankey', 'er', 'class', 'c4'];
+const GRAPH_TYPES = supportedTypes().filter(type => ![...EDITORIAL, ...OWN_MODEL].includes(type));
 const normalise = (svg, type) => svg.replace(/df-[a-z0-9]+/g, 'df-ID').replaceAll(`${type} diagram`, 'TYPE diagram');
 const renderAlias = (type, body) => normalise(render({ type, title: 'Same', ...body }), type);
 

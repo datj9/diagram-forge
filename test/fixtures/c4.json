@@ -1,0 +1,140 @@
+{
+  "type": "c4",
+  "level": "component",
+  "title": "Order service components",
+  "subtitle": "Two boundaries, long names and external systems",
+  "nodes": [
+    {
+      "id": "shopper",
+      "label": "Shopper",
+      "kind": "person",
+      "description": "Buys things & returns some of them"
+    },
+    {
+      "id": "agent",
+      "label": "Support agent",
+      "kind": "person"
+    },
+    {
+      "id": "web",
+      "label": "Storefront",
+      "kind": "container",
+      "technology": "Next.js",
+      "boundary": "Edge"
+    },
+    {
+      "id": "gate",
+      "label": "API gateway",
+      "kind": "container",
+      "technology": "Envoy",
+      "description": "Authentication, rate limits and routing for every public request that reaches the platform, including partner and internal tools",
+      "boundary": "Edge"
+    },
+    {
+      "id": "order",
+      "label": "Order controller",
+      "kind": "component",
+      "technology": "NestJS",
+      "boundary": "Order service <core> & fulfilment orchestration"
+    },
+    {
+      "id": "price",
+      "label": "Pricing engine",
+      "kind": "component",
+      "description": "Discounts and tax",
+      "boundary": "Order service <core> & fulfilment orchestration"
+    },
+    {
+      "id": "repo",
+      "label": "Order repository",
+      "kind": "component",
+      "technology": "TypeORM",
+      "boundary": "Order service <core> & fulfilment orchestration"
+    },
+    {
+      "id": "db",
+      "label": "Orders",
+      "kind": "database",
+      "technology": "PostgreSQL 17",
+      "boundary": "Order service <core> & fulfilment orchestration"
+    },
+    {
+      "id": "bus",
+      "label": "Event bus",
+      "kind": "system",
+      "technology": "Kafka"
+    },
+    {
+      "id": "tax",
+      "label": "Tax rates provider",
+      "kind": "external",
+      "description": "Rates by postcode"
+    },
+    {
+      "id": "mail",
+      "label": "Email",
+      "kind": "external"
+    }
+  ],
+  "edges": [
+    {
+      "from": "shopper",
+      "to": "web",
+      "label": "Browses",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "agent",
+      "to": "gate",
+      "label": "Fixes orders"
+    },
+    {
+      "from": "web",
+      "to": "gate",
+      "label": "Calls",
+      "technology": "JSON"
+    },
+    {
+      "from": "gate",
+      "to": "order",
+      "label": "Forwards authenticated requests with a signed identity header",
+      "technology": "gRPC"
+    },
+    {
+      "from": "order",
+      "to": "price",
+      "label": "Prices"
+    },
+    {
+      "from": "order",
+      "to": "repo"
+    },
+    {
+      "from": "repo",
+      "to": "db",
+      "label": "Reads and writes",
+      "technology": "SQL"
+    },
+    {
+      "from": "price",
+      "to": "tax",
+      "label": "Looks up",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "order",
+      "to": "bus",
+      "label": "Publishes"
+    },
+    {
+      "from": "bus",
+      "to": "mail",
+      "label": "Triggers"
+    },
+    {
+      "from": "gate",
+      "to": "bus",
+      "technology": "Access log"
+    }
+  ]
+}
