@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { buildScene } from '../../lib/forge.mjs';
+import { fontSpec } from '../../lib/font-metrics/metrics.mjs';
 import { measure } from '../../lib/text.mjs';
 
 export const readModel = relative => JSON.parse(readFileSync(new URL(`../../${relative}`, import.meta.url), 'utf8'));
@@ -19,8 +20,8 @@ export function seededRandom(seed) {
 
 const TEXT_START = { start: 0, middle: 0.5, end: 1 };
 /** Estimated box of a text element. */
-export function textBox({ x, y, lines, size, anchor = 'start', lineHeight = 0 }) {
-  const width = Math.max(...lines.map(line => measure(line, size * 0.554)));
+export function textBox({ x, y, lines, size, weight = 400, font = 'body', anchor = 'start', lineHeight = 0 }) {
+  const width = Math.max(...lines.map(line => measure(line, fontSpec({ font, size, weight }))));
   return { x: x - width * TEXT_START[anchor], y: y - size * 0.75, width, height: size + (lines.length - 1) * lineHeight };
 }
 

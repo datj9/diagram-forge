@@ -13,7 +13,7 @@
 <circle cx="306.3" cy="300" r="9" fill="#fffdf8" stroke="#b4541f" stroke-width="4"/>
 <text x="306.3" y="280" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#b4541f">Mar 2026</text>
 <text x="320.3" y="372" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17211d">Owner&#39;s beta</text>
-<text x="320.3" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c"><tspan x="320.3" textLength="208.8" lengthAdjust="spacingAndGlyphs">Twenty invited teams &amp; weekly</tspan><tspan x="320.3" dy="17">feedback</tspan></text>
+<text x="320.3" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c"><tspan x="320.3">Twenty invited teams &amp; weekly</tspan><tspan x="320.3" dy="17">feedback</tspan></text>
 <line x1="478" y1="300" x2="478" y2="222" stroke="#7756b4" stroke-width="2"/>
 <circle cx="478" cy="300" r="9" fill="#fffdf8" stroke="#7756b4" stroke-width="4"/>
 <text x="478" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#7756b4">May 2026</text>
@@ -22,7 +22,7 @@
 <circle cx="649.7" cy="300" r="9" fill="#fffdf8" stroke="#126b5a" stroke-width="4"/>
 <text x="649.7" y="280" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#126b5a">Sep 2026</text>
 <text x="663.7" y="372" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17211d">GA</text>
-<text x="663.7" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c"><tspan x="663.7" textLength="201.6" lengthAdjust="spacingAndGlyphs">Public pricing, support rota</tspan><tspan x="663.7" dy="17">and status page live</tspan></text>
+<text x="663.7" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c"><tspan x="663.7" textLength="217.5" lengthAdjust="spacingAndGlyphs">Public pricing, support rota and status</tspan><tspan x="663.7" dy="17">page live</tspan></text>
 <line x1="821.3" y1="300" x2="821.3" y2="222" stroke="#b4541f" stroke-width="2"/>
 <circle cx="821.3" cy="300" r="9" fill="#fffdf8" stroke="#b4541f" stroke-width="4"/>
 <text x="821.3" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#b4541f">Q1 2027</text>

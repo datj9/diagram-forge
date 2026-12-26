@@ -73,7 +73,7 @@ test('layoutWithElk repeats exactly, leaves its input alone and reports ELK erro
   const before = structuredClone(graph);
   const first = layoutWithElk(graph, { 'elk.algorithm': 'layered' });
   assert.deepEqual(graph, before);
-  assert.throws(() => layoutWithElk({ ...graph, edges: [{ id: 'e', sources: ['a'], targets: ['gone'] }] }), /ELK layout failed: .*gone/);
+  assert.throws(() => layoutWithElk({ ...graph, edges: [{ id: 'e', sources: ['a'], targets: ['gone'] }] }), /Graph layout failed: .*gone/);
   const second = layoutWithElk(graph, { 'elk.algorithm': 'layered' });
   assert.deepEqual(first.children.map(({ x, y }) => [x, y]), second.children.map(({ x, y }) => [x, y]));
 });

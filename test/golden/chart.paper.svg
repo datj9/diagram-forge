@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="762" viewBox="0 0 1200 762" lang="en" xml:lang="en" role="img" aria-labelledby="df-1raob4k-title df-1raob4k-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="745" viewBox="0 0 1200 745" lang="en" xml:lang="en" role="img" aria-labelledby="df-1raob4k-title df-1raob4k-desc">
 <title id="df-1raob4k-title">Throughput &amp; capacity</title><desc id="df-1raob4k-desc">Owner&#39;s units chart diagram. Items: UI; Owner&#39;s api; R&amp;D: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; Cache; Queue; Search; Mail: zzzzzzzzzzzzzzzzzz; Auth; Billing, invoicing and collections platform; Reports: yyyyyyyyyyyyyyyyyyyy.</desc>
-<rect x="0" y="0" width="1200" height="762" fill="#f7f4ed"/>
-<rect x="32" y="28" width="1136" height="706" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<rect x="0" y="0" width="1200" height="745" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1136" height="689" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
 <text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Throughput &amp; capacity</text>
 <text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Owner&#39;s units</text>
 <text x="102" y="203" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">UI</text>
@@ -24,14 +24,14 @@
 <text x="315" y="457" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">24</text>
 <text x="102" y="502" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Mail</text>
 <rect x="300" y="484" width="700" height="29" rx="14" fill="#126b5a"/>
-<text x="1015" y="504" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c" textLength="129.6" lengthAdjust="spacingAndGlyphs">zzzzzzzzzzzzzzzzzz</text>
+<text x="1015" y="504" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">zzzzzzzzzzzzzzzzzz</text>
 <text x="102" y="549" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Auth</text>
 <rect x="300" y="531" width="2.66e-304" height="29" rx="1.33e-304" fill="#b4541f"/>
 <text x="315" y="551" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">38</text>
-<text x="102" y="596" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d"><tspan x="102" textLength="170.5" lengthAdjust="spacingAndGlyphs">Billing, invoicing and</tspan><tspan x="102" dy="18">collections platform</tspan></text>
+<text x="102" y="596" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d"><tspan x="102">Billing, invoicing and</tspan><tspan x="102" dy="18">collections platform</tspan></text>
 <rect x="300" y="578" width="3.15e-304" height="29" rx="1.575e-304" fill="#7756b4"/>
 <text x="315" y="598" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">45</text>
 <text x="102" y="661" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Reports</text>
 <rect x="300" y="643" width="700" height="29" rx="14" fill="#126b5a"/>
-<text x="300" y="689" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">yyyyyyyyyyyyyyyyyyyy</text>
+<text x="1015" y="663" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c" textLength="130.0" lengthAdjust="spacingAndGlyphs">yyyyyyyyyyyyyyyyyyyy</text>
 </svg>

@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="661" viewBox="0 0 1200 661" lang="en" xml:lang="en" role="img" aria-labelledby="df-11pb5qa-title df-11pb5qa-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="646" viewBox="0 0 1200 646" lang="en" xml:lang="en" role="img" aria-labelledby="df-11pb5qa-title df-11pb5qa-desc">
 <title id="df-11pb5qa-title">Quarterly platform reliability and delivery review across every regional business unit</title><desc id="df-11pb5qa-desc">Order &amp; fulfilment sequence diagram. Nodes: Client, API, System, Owner&#39;s DB. Connections: Client → API (request); API → API (validate &amp; sign); API → System; System → Owner&#39;s DB (persist the order, its payment &amp; every shipping row in one transaction); Owner&#39;s DB → System (ack, reply); System → API (reply); API → Client (owner&#39;s receipt, reply).</desc>
-<defs><marker id="df-11pb5qa-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1200" height="661" fill="#f7f4ed"/>
-<rect x="32" y="28" width="1136" height="605" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
-<text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d"><tspan x="76" textLength="950.0" lengthAdjust="spacingAndGlyphs">Quarterly platform reliability and delivery review</tspan><tspan x="76" dy="40">across every regional business unit</tspan></text>
+<defs><marker id="df-11pb5qa-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1200" height="646" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1136" height="590" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d"><tspan x="76" textLength="985.7" lengthAdjust="spacingAndGlyphs">Quarterly platform reliability and delivery review across</tspan><tspan x="76" dy="40">every regional business unit</tspan></text>
 <text x="78" y="163" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Order &amp; fulfilment</text>
-<line x1="168.5" y1="278" x2="168.5" y2="606" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
-<line x1="436.3" y1="278" x2="436.3" y2="606" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
-<line x1="730" y1="278" x2="730" y2="606" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
-<line x1="1030" y1="278" x2="1030" y2="606" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
-<text x="168.5" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#126b5a">ACTORS</text>
-<rect x="112.5" y="230" width="112" height="48" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
-<text x="168.5" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Client</text>
-<text x="436.3" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#b4541f">ACTORS</text>
-<rect x="380.3" y="230" width="112" height="48" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
-<text x="436.3" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">API</text>
-<rect x="674" y="230" width="112" height="48" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
-<text x="730" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">System</text>
-<text x="1030" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#126b5a">STORAGE</text>
-<rect x="972.5" y="230" width="115" height="48" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
-<text x="1030" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Owner&#39;s DB</text>
-<rect x="273.2" y="303" width="58.3" height="19" fill="#fffdf8"/>
-<text x="302.4" y="316.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">request</text>
-<text x="484.3" y="365.2" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">validate &amp; sign</text>
-<rect x="764.6" y="416" width="230.8" height="49" fill="#fffdf8"/>
-<text x="880" y="429.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c"><tspan x="880" textLength="220.8" lengthAdjust="spacingAndGlyphs">persist the order, its payment &amp;</tspan><tspan x="880" dy="15">every shipping row in one</tspan><tspan x="880" dy="15">transaction</tspan></text>
-<rect x="864.6" y="487" width="30.7" height="19" fill="#fffdf8"/>
-<text x="880" y="500.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">ack</text>
-<rect x="245.6" y="554" width="113.5" height="19" fill="#fffdf8"/>
-<text x="302.4" y="567.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">owner&#39;s receipt</text>
-<path d="M168.5,327 L435.3,327" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
-<path d="M436.3,349 L465.3,349 Q474.3,349 474.3,358 L474.3,364 Q474.3,373 465.3,373 L437.3,373" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
-<path d="M436.3,399 L729,399" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
-<path d="M730,470 L1029,470" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
-<path d="M1030,511 L731,511" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
-<path d="M730,537 L437.3,537" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
-<path d="M436.3,578 L169.5,578" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
+<line x1="165.9" y1="278" x2="165.9" y2="591" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
+<line x1="446.9" y1="278" x2="446.9" y2="591" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
+<line x1="731.9" y1="278" x2="731.9" y2="591" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
+<line x1="1031.9" y1="278" x2="1031.9" y2="591" stroke="#67726c" stroke-width="1.2" stroke-dasharray="5 6"/>
+<text x="165.9" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#126b5a">ACTORS</text>
+<rect x="109.9" y="230" width="112" height="48" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="165.9" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Client</text>
+<text x="446.9" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#b4541f">ACTORS</text>
+<rect x="390.9" y="230" width="112" height="48" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="446.9" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">API</text>
+<rect x="675.9" y="230" width="112" height="48" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
+<text x="731.9" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">System</text>
+<text x="1031.9" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#126b5a">STORAGE</text>
+<rect x="973.7" y="230" width="116.4" height="48" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="1031.9" y="259.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Owner&#39;s DB</text>
+<rect x="281.4" y="303" width="50" height="19" fill="#fffdf8"/>
+<text x="306.4" y="316.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">request</text>
+<text x="494.9" y="365.2" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">validate &amp; sign</text>
+<rect x="777.5" y="416" width="208.8" height="34" fill="#fffdf8"/>
+<text x="881.9" y="429.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c"><tspan x="881.9">persist the order, its payment &amp; every</tspan><tspan x="881.9" dy="15">shipping row in one transaction</tspan></text>
+<rect x="867.6" y="472" width="28.7" height="19" fill="#fffdf8"/>
+<text x="881.9" y="485.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">ack</text>
+<rect x="261.2" y="539" width="90.3" height="19" fill="#fffdf8"/>
+<text x="306.4" y="552.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">owner&#39;s receipt</text>
+<path d="M165.9,327 L445.9,327" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
+<path d="M446.9,349 L475.9,349 Q484.9,349 484.9,358 L484.9,364 Q484.9,373 475.9,373 L447.9,373" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
+<path d="M446.9,399 L730.9,399" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
+<path d="M731.9,455 L1030.9,455" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
+<path d="M1031.9,496 L732.9,496" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
+<path d="M731.9,522 L447.9,522" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
+<path d="M446.9,563 L166.9,563" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#df-11pb5qa-arrow)"/>
 </svg>

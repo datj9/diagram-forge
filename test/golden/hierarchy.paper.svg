@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="721" viewBox="0 0 1200 721" lang="en" xml:lang="en" role="img" aria-labelledby="df-1rkgv50-title df-1rkgv50-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="652" viewBox="0 0 1200 652" lang="en" xml:lang="en" role="img" aria-labelledby="df-1rkgv50-title df-1rkgv50-desc">
 <title id="df-1rkgv50-title">Organisation &amp; ownership</title><desc id="df-1rkgv50-desc">Owner&#39;s tree hierarchy diagram. Nodes: Chief technology office lead, Platform engineering lead team, Data science and analytics hub, Quality assurance and releases, QA. Connections: Chief technology office lead → Platform engineering lead team (owns); Chief technology office lead → Data science and analytics hub (owns); Platform engineering lead team → Quality assurance and releases (tests &amp; ships); Data science and analytics hub → QA; Platform engineering lead team → QA (borrows).</desc>
-<defs><marker id="df-1rkgv50-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1200" height="721" fill="#f7f4ed"/>
-<rect x="32" y="28" width="1136" height="665" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<defs><marker id="df-1rkgv50-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1200" height="652" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1136" height="596" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
 <text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Organisation &amp; ownership</text>
 <text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Owner&#39;s tree</text>
-<path d="M600,275 L600,288 Q600,297 591,297 L487.8,297 Q478.8,297 478.8,306 L478.8,350" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M600,275 L600,288 Q600,297 609,297 L712.2,297 Q721.2,297 721.2,306 L721.2,350" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M478.8,471 L478.8,563" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M721.2,436 L721.2,563" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M555.8,471 L555.8,477 Q555.8,483 561.8,483 L635.2,483 Q644.2,483 644.2,492 L644.2,563" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#df-1rkgv50-arrow)"/>
-<rect x="512" y="172" width="176" height="103" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<path d="M600,258 L600,271 Q600,280 591,280 L480.1,280 Q471.1,280 471.1,289 L471.1,333" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M600,258 L600,271 Q600,280 609,280 L719.9,280 Q728.9,280 728.9,289 L728.9,333" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M471.1,419 L471.1,511" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M728.9,419 L728.9,511" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M554.5,419 L554.5,425 Q554.5,431 560.5,431 L636.5,431 Q645.5,431 645.5,440 L645.5,511" fill="none" stroke="#67726c" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#df-1rkgv50-arrow)"/>
+<rect x="505.6" y="172" width="188.8" height="86" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
 <text x="600" y="201.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="600">Chief technology</tspan><tspan x="600" dy="18">office lead</tspan></text>
-<text x="600" y="239.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c"><tspan x="600" textLength="144.0" lengthAdjust="spacingAndGlyphs">Executive leadership</tspan><tspan x="600" dy="17">group</tspan></text>
-<rect x="390.8" y="350" width="176" height="121" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
-<text x="478.8" y="379.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="478.8">Platform</tspan><tspan x="478.8" dy="18">engineering lead</tspan><tspan x="478.8" dy="18">team</tspan></text>
-<text x="478.8" y="435.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c"><tspan x="478.8" textLength="144.0" lengthAdjust="spacingAndGlyphs">Platform engineering</tspan><tspan x="478.8" dy="17">group</tspan></text>
-<rect x="633.2" y="350" width="176" height="86" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
-<text x="721.2" y="379.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="721.2">Data science and</tspan><tspan x="721.2" dy="18">analytics hub</tspan></text>
-<text x="721.2" y="417.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">Data science group</text>
-<rect x="390.8" y="563" width="176" height="103" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
-<text x="478.8" y="592.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="478.8" textLength="141.1" lengthAdjust="spacingAndGlyphs">Quality assurance</tspan><tspan x="478.8" dy="18">and releases</tspan></text>
-<text x="478.8" y="630.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c"><tspan x="478.8">Quality assurance</tspan><tspan x="478.8" dy="17">group</tspan></text>
-<rect x="633.2" y="563" width="176" height="68" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
-<text x="721.2" y="592.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">QA</text>
-<text x="721.2" y="612.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">Shared service</text>
-<rect x="460" y="319" width="37.6" height="19" fill="#fffdf8"/>
-<text x="478.8" y="332.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">owns</text>
-<rect x="702.4" y="319" width="37.6" height="19" fill="#fffdf8"/>
-<text x="721.2" y="332.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">owns</text>
-<rect x="429" y="532" width="99.7" height="19" fill="#fffdf8"/>
-<text x="478.8" y="545.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" textLength="89.7" lengthAdjust="spacingAndGlyphs">tests &amp; ships</text>
-<rect x="570.9" y="473.5" width="58.3" height="19" fill="#fffdf8"/>
-<text x="600" y="487.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">borrows</text>
+<text x="600" y="239.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c" textLength="156.8" lengthAdjust="spacingAndGlyphs">Executive leadership group</text>
+<rect x="376.7" y="333" width="188.8" height="86" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="471.1" y="362.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="471.1" textLength="150.0" lengthAdjust="spacingAndGlyphs">Platform engineering</tspan><tspan x="471.1" dy="18">lead team</tspan></text>
+<text x="471.1" y="400.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c" textLength="156.8" lengthAdjust="spacingAndGlyphs">Platform engineering group</text>
+<rect x="634.5" y="333" width="188.8" height="86" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="728.9" y="362.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="728.9">Data science and</tspan><tspan x="728.9" dy="18">analytics hub</tspan></text>
+<text x="728.9" y="400.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">Data science group</text>
+<rect x="376.7" y="511" width="188.8" height="86" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
+<text x="471.1" y="540.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="471.1">Quality assurance</tspan><tspan x="471.1" dy="18">and releases</tspan></text>
+<text x="471.1" y="578.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c" textLength="140.9" lengthAdjust="spacingAndGlyphs">Quality assurance group</text>
+<rect x="634.5" y="511" width="188.8" height="68" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
+<text x="728.9" y="540.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">QA</text>
+<text x="728.9" y="560.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#67726c">Shared service</text>
+<rect x="452.1" y="302" width="38" height="19" fill="#fffdf8"/>
+<text x="471.1" y="315.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">owns</text>
+<rect x="709.9" y="302" width="38" height="19" fill="#fffdf8"/>
+<text x="728.9" y="315.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">owns</text>
+<rect x="432.1" y="480" width="78" height="19" fill="#fffdf8"/>
+<text x="471.1" y="493.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">tests &amp; ships</text>
+<rect x="573.7" y="421.5" width="52.7" height="19" fill="#fffdf8"/>
+<text x="600" y="435.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">borrows</text>
 </svg>

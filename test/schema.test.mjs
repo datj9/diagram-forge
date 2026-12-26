@@ -74,7 +74,7 @@ const INVALID = {
 const ONLY_THE_COMMAND_REJECTS = {
   'unknown node reference': withEdge({ from: 'a', to: 'missing' }),
   'duplicate ids': withNode({ id: 'a', label: 'again' }),
-  'self-loop': withEdge({ from: 'a', to: 'a' })
+  'self-loop': { ...withEdge({ from: 'a', to: 'a' }), type: 'workflow' }
 };
 
 const asJson = model => (model && typeof model === 'object' && !Array.isArray(model) ? Object.fromEntries(Object.entries(model).filter(([, value]) => value !== undefined)) : model);

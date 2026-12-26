@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildScene, document, render, supportedTypes, THEMES, validateTheme } from '../lib/forge.mjs';
+import { fontSpec } from '../lib/font-metrics/metrics.mjs';
+import { measure } from '../lib/text.mjs';
 import { typeFor } from '../lib/types/registry.mjs';
 
 const fixture = type => JSON.parse(readFileSync(new URL(`./fixtures/${type}.json`, import.meta.url), 'utf8'));
@@ -24,6 +26,18 @@ test('scenes are JSON-safe data that names theme tokens instead of colours', () 
       for (const paint of [element.fill, element.stroke, element.halo]) {
         if (paint != null && paint !== 'none') assert.ok(Object.hasOwn(THEMES.paper.colors, paint), `${id}: ${paint}`);
       }
+    }
+  }
+});
+
+test('no text is stretched beyond its natural width', () => {
+  for (const id of supportedTypes()) {
+    for (const { lines, lineLengths = [], font, size, weight, letterSpacing } of flatten(buildScene(fixture(id)).elements).filter(element => element.kind === 'text')) {
+      lines.forEach((content, index) => {
+        if (lineLengths[index] == null) return;
+        const natural = measure(content, fontSpec({ font, size, weight, letterSpacing }));
+        assert.ok(lineLengths[index] <= natural * 1.02, `${id}: "${content}" is ${lineLengths[index]} wide, naturally ${natural}`);
+      });
     }
   }
 });

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { document, listThemes, render, supportedTypes, validate } from '../lib/forge.mjs';
 import { bodyOf, findText } from './support/scene.mjs';
+import { validateEdges } from '../lib/validation.mjs';
 import { cardRects } from './support/svg.mjs';
 
 const architecture = { type: 'architecture', title: 'Test system', nodes: [{ id: 'a', label: 'App' }, { id: 'b', label: 'API' }], edges: [{ from: 'a', to: 'b', label: 'calls' }] };
@@ -89,10 +90,20 @@ test('malformed models yield validation errors, never raw throws', () => {
   assert.match(validate(malformed[3]).join(' '), /nodes\[0\]\.group/);
 });
 
-test('accepts id 0 and rejects self-loop edges', () => {
+test('accepts id 0', () => {
   const nodes = [{ id: 0, label: 'Zero' }, { id: 1, label: 'One' }];
   assert.deepEqual(validate({ type: 'workflow', title: 't', nodes, edges: [{ from: 0, to: 1 }] }), []);
-  assert.match(validate({ type: 'workflow', title: 't', nodes, edges: [{ from: 1, to: 1 }] }).join(' '), /edges\[0\] is a self-loop/);
+});
+
+test('self-loops are drawn by the graph layout and rejected unless a type opts in', () => {
+  const nodes = [{ id: 0, label: 'Zero' }, { id: 1, label: 'One' }];
+  const model = { type: 'architecture', title: 't', nodes, edges: [{ from: 1, to: 1, label: 'retry' }] };
+  assert.deepEqual(validate(model), []);
+  const [loop] = edgePoints(render(model));
+  assert.notDeepEqual(loop[0], loop.at(-1));
+  const errors = [];
+  validateEdges(model, new Set([0, 1]), errors);
+  assert.deepEqual(errors, ['edges[0] is a self-loop on "1"; self-loops are not supported.']);
 });
 
 test('handles very large inputs without stack overflow', () => {

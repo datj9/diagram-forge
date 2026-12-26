@@ -8,20 +8,20 @@
 <text x="193.5" y="199.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#087e8b">1</text>
 <rect x="70" y="230" width="247" height="90" rx="13" fill="#fbfdff" stroke="#087e8b" stroke-width="2"/>
 <text x="88" y="261" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#102b3b">Canonical model</text>
-<text x="88" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282"><tspan x="88" textLength="187.2" lengthAdjust="spacingAndGlyphs">Now — nodes, edges, visual</tspan><tspan x="88" dy="17">semantics</tspan></text>
+<text x="88" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282"><tspan x="88">Now — nodes, edges, visual</tspan><tspan x="88" dy="17">semantics</tspan></text>
 <path d="M335,172 H580 L598,194 L580,216 H335 L353,194 Z" fill="#eef6fb" stroke="#b4541f" stroke-width="2" stroke-linejoin="round"/>
 <text x="467.5" y="199.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#b4541f">2</text>
 <rect x="335" y="230" width="247" height="90" rx="13" fill="#fbfdff" stroke="#b4541f" stroke-width="2"/>
 <text x="353" y="261" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#102b3b">Importers</text>
-<text x="353" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282" textLength="201.6" lengthAdjust="spacingAndGlyphs">Mermaid, draw.io, Excalidraw</text>
+<text x="353" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282">Mermaid, draw.io, Excalidraw</text>
 <path d="M600,172 H845 L863,194 L845,216 H600 L618,194 Z" fill="#eef6fb" stroke="#6856a5" stroke-width="2" stroke-linejoin="round"/>
 <text x="732.5" y="199.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#6856a5">3</text>
 <rect x="600" y="230" width="247" height="90" rx="13" fill="#fbfdff" stroke="#6856a5" stroke-width="2"/>
 <text x="618" y="261" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#102b3b">Style packs</text>
-<text x="618" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282"><tspan x="618">Editorial, technical,</tspan><tspan x="618" dy="17">executive</tspan></text>
+<text x="618" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282">Editorial, technical, executive</text>
 <path d="M865,172 H1110 L1128,194 L1110,216 H865 L883,194 Z" fill="#eef6fb" stroke="#087e8b" stroke-width="2" stroke-linejoin="round"/>
 <text x="997.5" y="199.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#087e8b">4</text>
 <rect x="865" y="230" width="247" height="90" rx="13" fill="#fbfdff" stroke="#087e8b" stroke-width="2"/>
 <text x="883" y="261" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#102b3b">Visual proof</text>
-<text x="883" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282"><tspan x="883">Browser QA and export</tspan><tspan x="883" dy="17">receipts</tspan></text>
+<text x="883" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#597282" textLength="184.2" lengthAdjust="spacingAndGlyphs">Browser QA and export receipts</text>
 </svg>

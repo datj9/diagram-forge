@@ -1,45 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1767" height="605" viewBox="0 0 1767 605" lang="en" xml:lang="en" role="img" aria-labelledby="df-1r1iz9e-title df-1r1iz9e-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1747" height="605" viewBox="0 0 1747 605" lang="en" xml:lang="en" role="img" aria-labelledby="df-1r1iz9e-title df-1r1iz9e-desc">
 <title id="df-1r1iz9e-title">Release &amp; approval workflow</title><desc id="df-1r1iz9e-desc">Owner&#39;s checklist workflow diagram. Nodes: Start (start), Draft, Automated checks &amp; preview, Approved? (decision), Sign-off, Deploy to production, Done (end). Connections: Start → Draft; Draft → Automated checks &amp; preview (submit); Automated checks &amp; preview → Approved?; Approved? → Draft (changes requested); Approved? → Sign-off (yes); Sign-off → Deploy to production (ship); Deploy to production → Done.</desc>
-<defs><marker id="df-1r1iz9e-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1767" height="605" fill="#f7f4ed"/>
-<rect x="32" y="28" width="1703" height="549" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<defs><marker id="df-1r1iz9e-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1747" height="605" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1683" height="549" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
 <text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Release &amp; approval workflow</text>
 <text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Owner&#39;s checklist</text>
-<rect x="70" y="158" width="1626.4" height="392" rx="13" fill="none" stroke="#c9d0c5"/>
+<rect x="70" y="158" width="1606.4" height="392" rx="13" fill="none" stroke="#c9d0c5"/>
 <rect x="82" y="172" width="5" height="74" fill="#126b5a"/>
 <text x="98" y="214" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#126b5a">Author</text>
-<line x1="70" y1="260" x2="1696.4" y2="260" stroke="#c9d0c5"/>
+<line x1="70" y1="260" x2="1676.4" y2="260" stroke="#c9d0c5"/>
 <rect x="82" y="274" width="5" height="110" fill="#b4541f"/>
 <text x="98" y="334" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#b4541f">CI</text>
-<line x1="70" y1="398" x2="1696.4" y2="398" stroke="#c9d0c5"/>
+<line x1="70" y1="398" x2="1676.4" y2="398" stroke="#c9d0c5"/>
 <rect x="82" y="412" width="5" height="124" fill="#7756b4"/>
 <text x="98" y="479" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#7756b4">Reviewer</text>
-<path d="M312,215 L493.3,215" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
-<path d="M625.3,215 L636.3,215 Q645.3,215 645.3,224 L645.3,334 Q645.3,343 654.3,343 L730.7,343" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
-<path d="M862.7,343 L873.7,343 Q882.7,343 882.7,352 L882.7,475 Q882.7,484 891.7,484 L926.7,484" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
-<path d="M1010.4,442 L1010.4,434 Q1010.4,426 1002.4,426 L341,426 Q332,426 332,417 L332,243 Q332,234 341,234 L493.3,234" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
-<path d="M1094.1,484 L1158.8,484" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
-<path d="M1290.8,484 L1301.8,484 Q1310.8,484 1310.8,475 L1310.8,352 Q1310.8,343 1319.8,343 L1382.4,343" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
-<path d="M1514.4,343 L1566.4,343" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
+<path d="M312,215 L478.1,215" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
+<path d="M610.1,215 L621.1,215 Q630.1,215 630.1,224 L630.1,334 Q630.1,343 639.1,343 L709.4,343" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
+<path d="M841.4,343 L852.4,343 Q861.4,343 861.4,352 L861.4,475 Q861.4,484 870.4,484 L905.4,484" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
+<path d="M993.6,442 L993.6,434 Q993.6,426 985.6,426 L341,426 Q332,426 332,417 L332,243 Q332,234 341,234 L478.1,234" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
+<path d="M1081.8,484 L1144.4,484" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
+<path d="M1276.4,484 L1287.4,484 Q1296.4,484 1296.4,475 L1296.4,352 Q1296.4,343 1305.4,343 L1362.4,343" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
+<path d="M1494.4,343 L1546.4,343" fill="none" stroke="#67726c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-1r1iz9e-arrow)"/>
 <path d="M225,192 H289 A23,23 0 0 1 289,238 H225 A23,23 0 0 1 225,192 Z" fill="#fffdf8" stroke="#126b5a" stroke-width="2" stroke-linejoin="round"/>
 <text x="257" y="220.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Start</text>
-<rect x="493.3" y="182" width="132" height="66" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
-<text x="559.3" y="220.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Draft</text>
-<rect x="730.7" y="300" width="132" height="86" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
-<text x="796.7" y="330.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="796.7">Automated</tspan><tspan x="796.7" dy="18">checks &amp;</tspan><tspan x="796.7" dy="18">preview</tspan></text>
-<rect x="1382.4" y="309" width="132" height="68" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
-<text x="1448.4" y="339.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="1448.4">Deploy to</tspan><tspan x="1448.4" dy="18">production</tspan></text>
-<path d="M1589.4,320 H1653.4 A23,23 0 0 1 1653.4,366 H1589.4 A23,23 0 0 1 1589.4,320 Z" fill="#fffdf8" stroke="#b4541f" stroke-width="2" stroke-linejoin="round"/>
-<text x="1621.4" y="348.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Done</text>
-<path d="M1010.4,442 L1094.1,484 L1010.4,526 L926.7,484 Z" fill="#fffdf8" stroke="#7756b4" stroke-width="2" stroke-linejoin="round"/>
-<text x="1010.4" y="489.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Approved?</text>
-<rect x="1158.8" y="459" width="132" height="50" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
-<text x="1224.8" y="489.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Sign-off</text>
-<rect x="654.3" y="333.5" width="51.4" height="19" fill="#fffdf8"/>
-<text x="680" y="347.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">submit</text>
-<rect x="341" y="224.5" width="127.3" height="19" fill="#fffdf8"/>
-<text x="404.7" y="238.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c" textLength="117.3" lengthAdjust="spacingAndGlyphs">changes requested</text>
-<rect x="1103.1" y="474.5" width="30.7" height="19" fill="#fffdf8"/>
-<text x="1118.5" y="488.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">yes</text>
-<rect x="1319.8" y="333.5" width="37.6" height="19" fill="#fffdf8"/>
-<text x="1338.6" y="347.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">ship</text>
+<rect x="478.1" y="182" width="132" height="66" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="544.1" y="220.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Draft</text>
+<rect x="709.4" y="300" width="132" height="86" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="775.4" y="330.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="775.4">Automated</tspan><tspan x="775.4" dy="18">checks &amp;</tspan><tspan x="775.4" dy="18">preview</tspan></text>
+<rect x="1362.4" y="309" width="132" height="68" rx="13" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<text x="1428.4" y="339.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="1428.4">Deploy to</tspan><tspan x="1428.4" dy="18">production</tspan></text>
+<path d="M1569.4,320 H1633.4 A23,23 0 0 1 1633.4,366 H1569.4 A23,23 0 0 1 1569.4,320 Z" fill="#fffdf8" stroke="#b4541f" stroke-width="2" stroke-linejoin="round"/>
+<text x="1601.4" y="348.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Done</text>
+<path d="M993.6,442 L1081.8,484 L993.6,526 L905.4,484 Z" fill="#fffdf8" stroke="#7756b4" stroke-width="2" stroke-linejoin="round"/>
+<text x="993.6" y="489.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Approved?</text>
+<rect x="1144.4" y="459" width="132" height="50" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
+<text x="1210.4" y="489.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Sign-off</text>
+<rect x="639.1" y="333.5" width="45.3" height="19" fill="#fffdf8"/>
+<text x="661.7" y="347.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">submit</text>
+<rect x="341" y="224.5" width="112.1" height="19" fill="#fffdf8"/>
+<text x="397" y="238.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">changes requested</text>
+<rect x="1090.8" y="474.5" width="28.7" height="19" fill="#fffdf8"/>
+<text x="1105.1" y="488.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">yes</text>
+<rect x="1305.4" y="333.5" width="32" height="19" fill="#fffdf8"/>
+<text x="1321.4" y="347.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">ship</text>
 </svg>

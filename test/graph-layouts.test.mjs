@@ -107,13 +107,13 @@ test('sequence widens only the gap a long label needs', () => {
   assert.ok(arrow[1][0] - arrow[0][0] > 200);
 });
 
-test('self-messages loop back to their own lifeline in a sequence only', () => {
+test('self-messages loop back to their own lifeline; only sequence and architecture draw self-loops', () => {
   const graph = model('sequence', [node('a'), node('b')], [edge('b', 'b', { label: 'retry' })]);
   assert.deepEqual(validate(graph), []);
   const [start, end] = ends(arrowsOf(bodyOf(graph))[0]);
   near(end[0], start[0], 1.5, 'same lifeline');
   assert.equal(end[1] - start[1], 24);
-  for (const type of GRAPH_TYPES.filter(type => type !== 'sequence')) assert.match(validate({ ...graph, type }).join(' '), /self-loop/, type);
+  for (const type of GRAPH_TYPES.filter(type => !['sequence', 'architecture'].includes(type))) assert.match(validate({ ...graph, type }).join(' '), /self-loop/, type);
 });
 
 test('hierarchy centres a parent over its children and joins them without arrowheads', () => {
