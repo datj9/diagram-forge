@@ -1,0 +1,11 @@
+graph TD
+    A([Start]) --> B[Enter email]
+    B --> C{Valid email?}
+    C -->|No| D[Show error]
+    D --> B
+    C -->|Yes| E{Already<br>registered?}
+    E -->|Yes| F[/Send login link/]
+    E -- No --> G[Create account]
+    G --> H[(Users DB)]
+    F --> I([Done])
+    H --> I

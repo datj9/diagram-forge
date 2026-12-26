@@ -2,28 +2,36 @@
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { document, listThemes, render, supportedTypes, validate } from '../lib/forge.mjs';
+import { document, importMermaid, listThemes, modelSchema, render, supportedTypes, validate } from '../lib/forge.mjs';
 
 const EXIT_FAILURE = 1;
 const EXIT_USAGE = 2;
 const DEFAULT_THEME = 'paper';
 const STDIO = '-';
+const INPUT_FORMATS = ['json', 'mermaid'];
+const MERMAID_EXTENSIONS = ['.mmd', '.mermaid'];
 
 const usage = `Diagram Forge
 
-  diagram-forge check <model.json|->
-  diagram-forge render <model.json|-> <output.html|output.svg|-> [--theme <name>] [--format html|svg] [--force]
+  diagram-forge check <model.json|diagram.mmd|-> [--from json|mermaid] [--title <text>]
+  diagram-forge render <model.json|diagram.mmd|-> <output.html|output.svg|-> [--theme <name>] [--format html|svg] [--force]
+  diagram-forge import <diagram.mmd|-> [model.json|-] [--title <text>] [--force]
+  diagram-forge schema
   diagram-forge types
+
+"import" converts a Mermaid flowchart or sequence diagram to a JSON model; "schema" prints the JSON Schema of the model.
 
 Options:
   --theme <name>   one of: ${listThemes().join(', ')} (default ${DEFAULT_THEME})
   --format <kind>  html or svg; only for stdout output ("-"), otherwise taken from the file extension
+  --from <kind>    json or mermaid; default from the input extension (.mmd and .mermaid are Mermaid, everything else JSON)
+  --title <text>   title for Mermaid input; default is the diagram's own title
   --force          replace an existing output file
   -h, --help       show this help
   --version        show the version
 
 "-" reads the model from stdin or writes the artifact to stdout (html unless --format svg).
-Exit codes: 0 success, 1 failure (bad JSON, invalid model, refused or failed write), 2 usage error.`;
+Exit codes: 0 success, 1 failure (bad JSON or Mermaid, invalid model, refused or failed write), 2 usage error.`;
 
 class UsageError extends Error {}
 
@@ -35,6 +43,8 @@ function parseCommandLine() {
       options: {
         theme: { type: 'string' },
         format: { type: 'string' },
+        from: { type: 'string' },
+        title: { type: 'string' },
         force: { type: 'boolean' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean' },
@@ -51,6 +61,34 @@ async function readInput(inputPath) {
   let text = '';
   for await (const chunk of process.stdin) text += chunk;
   return text;
+}
+
+function pickInputFormat(command, inputPath, { from, title }) {
+  if (from !== undefined && !INPUT_FORMATS.includes(from)) throw new UsageError(`Unsupported --from "${from}"; use ${INPUT_FORMATS.join(' or ')}`);
+  if (command === 'import' && from === 'json') throw new UsageError('import reads Mermaid, not JSON');
+  const isMermaid = command === 'import' || (from ? from === 'mermaid' : MERMAID_EXTENSIONS.includes(extname(inputPath).toLowerCase()));
+  if (title !== undefined && !isMermaid) throw new UsageError('--title only applies to Mermaid input');
+  return isMermaid ? 'mermaid' : 'json';
+}
+
+async function readModel(inputPath, inputFormat, title) {
+  if (inputFormat === 'json') {
+    try { return JSON.parse(await readInput(inputPath)); } catch (error) { throw new Error(`Could not read JSON: ${error.message}`); }
+  }
+  try {
+    const { model, warnings } = importMermaid(await readInput(inputPath), { title });
+    for (const warning of warnings) console.error(`Warning: ${warning}`);
+    return model;
+  } catch (error) { throw new Error(`Could not read Mermaid: ${error.message}`); }
+}
+
+async function runImport(inputPath, outputPath = STDIO, { from, title, force }) {
+  if (outputPath !== STDIO && extname(outputPath).toLowerCase() !== '.json') throw new UsageError('import writes a .json file or "-"');
+  const model = await readModel(inputPath, pickInputFormat('import', inputPath, { from, title }), title);
+  const json = `${JSON.stringify(model, null, 2)}\n`;
+  if (outputPath === STDIO) { process.stdout.write(json); return; }
+  await writeArtifact(outputPath, inputPath, json, force);
+  console.log(`✓ Wrote ${outputPath} (${model.type})`);
 }
 
 async function isSameFile(pathA, pathB) {
@@ -100,6 +138,8 @@ async function main() {
   }
   const [command, inputPath, outputPath] = positionals;
   if (command === 'types' && positionals.length === 1) { console.log(supportedTypes().join('\n')); return; }
+  if (command === 'schema' && positionals.length === 1) { console.log(JSON.stringify(modelSchema(), null, 2)); return; }
+  if (command === 'import' && [2, 3].includes(positionals.length)) return runImport(inputPath, outputPath, values);
   const expectedArgs = command === 'render' ? 3 : 2;
   if (!['check', 'render'].includes(command) || positionals.length !== expectedArgs) {
     throw new UsageError(command === undefined ? 'Missing command' : `Invalid arguments for "${command}"`);
@@ -107,9 +147,9 @@ async function main() {
   const theme = values.theme ?? DEFAULT_THEME;
   if (!listThemes().includes(theme)) throw new UsageError(`Unknown theme "${theme}"; choose one of: ${listThemes().join(', ')}`);
   const format = command === 'render' ? pickFormat(outputPath, values.format) : undefined;
+  const inputFormat = pickInputFormat(command, inputPath, values);
 
-  let model;
-  try { model = JSON.parse(await readInput(inputPath)); } catch (error) { throw new Error(`Could not read JSON: ${error.message}`); }
+  const model = await readModel(inputPath, inputFormat, values.title);
   const errors = validate(model);
   if (errors.length) throw new Error(errors.map(message => `✗ ${message}`).join('\n'));
   if (command === 'check') { console.log(`✓ ${model.type}: ${model.title} is structurally valid`); return; }

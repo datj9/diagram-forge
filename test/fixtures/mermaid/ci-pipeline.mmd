@@ -1,0 +1,6 @@
+graph LR; push[Push to main]-->lint; push-->unit[Unit tests]; lint & unit --> build[Build image]
+build --> scan{Vulnerabilities?}; scan -->|none| staging:::env; scan -->|found| fail((Fail))
+staging --> approve{"Manual approval (release manager)"}
+approve -->|approved| prod:::env
+approve -->|rejected| fail
+classDef env fill:#dfd;
