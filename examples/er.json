@@ -1,0 +1,54 @@
+{
+  "type": "er",
+  "title": "Online store data model",
+  "subtitle": "Orders, payments and stock for one storefront",
+  "entities": [
+    { "id": "customer", "label": "Customer", "attributes": [
+      { "name": "id", "type": "uuid", "key": "PK" },
+      { "name": "email", "type": "text", "key": "UK" },
+      { "name": "full_name", "type": "text" },
+      { "name": "created_at", "type": "timestamptz" }
+    ] },
+    { "id": "order", "label": "Order", "attributes": [
+      { "name": "id", "type": "uuid", "key": "PK" },
+      { "name": "customer_id", "type": "uuid", "key": "FK" },
+      { "name": "status", "type": "order_status" },
+      { "name": "placed_at", "type": "timestamptz" }
+    ] },
+    { "id": "line", "label": "Order line", "attributes": [
+      { "name": "order_id", "type": "uuid", "key": "FK" },
+      { "name": "product_id", "type": "uuid", "key": "FK" },
+      { "name": "quantity", "type": "integer" },
+      { "name": "unit_price", "type": "numeric(12,2)" }
+    ] },
+    { "id": "product", "label": "Product", "attributes": [
+      { "name": "id", "type": "uuid", "key": "PK" },
+      { "name": "sku", "type": "text", "key": "UK" },
+      { "name": "name", "type": "text" }
+    ] },
+    { "id": "category", "label": "Category", "attributes": [
+      { "name": "id", "type": "uuid", "key": "PK" },
+      { "name": "parent_id", "type": "uuid", "key": "FK" },
+      { "name": "name", "type": "text" }
+    ] },
+    { "id": "payment", "label": "Payment", "attributes": [
+      { "name": "id", "type": "uuid", "key": "PK" },
+      { "name": "order_id", "type": "uuid", "key": "FK" },
+      { "name": "amount", "type": "numeric(12,2)" }
+    ] },
+    { "id": "address", "label": "Address", "attributes": [
+      { "name": "id", "type": "uuid", "key": "PK" },
+      { "name": "customer_id", "type": "uuid", "key": "FK" },
+      { "name": "postcode", "type": "text" }
+    ] }
+  ],
+  "relations": [
+    { "from": "customer", "to": "order", "label": "places", "cardinality": "1:0..N" },
+    { "from": "customer", "to": "address", "label": "ships to", "cardinality": "1:0..N" },
+    { "from": "order", "to": "line", "label": "contains", "cardinality": "1:1..N" },
+    { "from": "product", "to": "line", "label": "sold as", "cardinality": "1:0..N" },
+    { "from": "category", "to": "product", "label": "groups", "cardinality": "N:M" },
+    { "from": "category", "to": "category", "label": "parent of", "cardinality": "0..1:0..N" },
+    { "from": "order", "to": "payment", "label": "paid by", "cardinality": "1:0..1" }
+  ]
+}

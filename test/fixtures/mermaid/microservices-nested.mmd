@@ -1,0 +1,18 @@
+flowchart TB
+    user((User)) --> cloud
+    subgraph cloud [AWS account]
+        lb[Load balancer]
+        subgraph private [Private subnet]
+            app1[App server 1]
+            app2[App server 2]
+        end
+        subgraph storage [Storage]
+            db[(Aurora)]
+            s3[(S3 bucket)]
+        end
+    end
+    lb --> app1 & app2
+    app1 & app2 <--> db
+    app1 --- s3
+    app2 --o s3
+    app1 --> app1

@@ -1,0 +1,91 @@
+{
+  "type": "gantt",
+  "title": "Platform migration & cut-over",
+  "subtitle": "Dense plan with \"quoted\" and long names",
+  "today": "2027-05-10",
+  "tasks": [
+    {
+      "id": "plan",
+      "label": "Plan",
+      "section": "Prepare",
+      "start": "2027-02-01",
+      "end": "2027-02-01"
+    },
+    {
+      "id": "audit",
+      "label": "Regulatory reporting, reconciliation and archival programme for every regional business unit and external partner",
+      "section": "Prepare",
+      "after": "plan",
+      "days": 45,
+      "progress": 100
+    },
+    {
+      "id": "env",
+      "label": "Provision environments",
+      "section": "Prepare",
+      "start": "2027-02-15",
+      "days": 30,
+      "progress": 80
+    },
+    {
+      "id": "ready",
+      "label": "Ready to migrate",
+      "section": "Prepare",
+      "after": "audit",
+      "milestone": true
+    },
+    {
+      "id": "schema",
+      "label": "Schema <v2> changes",
+      "section": "Migrate customer data & every historical record",
+      "after": "env",
+      "days": 40,
+      "progress": 35
+    },
+    {
+      "id": "copy",
+      "label": "Bulk copy",
+      "section": "Migrate customer data & every historical record",
+      "after": "ready",
+      "days": 60,
+      "progress": 5.5
+    },
+    {
+      "id": "dual",
+      "label": "Dual writes",
+      "section": "Migrate customer data & every historical record",
+      "after": "schema",
+      "days": 75
+    },
+    {
+      "id": "verify",
+      "label": "Verification",
+      "section": "Migrate customer data & every historical record",
+      "after": "copy",
+      "days": 30
+    },
+    {
+      "id": "freeze",
+      "label": "Change freeze",
+      "start": "2027-07-26",
+      "end": "2027-08-06"
+    },
+    {
+      "id": "cut",
+      "label": "Cut-over weekend",
+      "after": "dual",
+      "days": 2
+    },
+    {
+      "label": "Decommission",
+      "after": "verify",
+      "days": 90
+    },
+    {
+      "id": "done",
+      "label": "Programme closed",
+      "start": "2027-12-01",
+      "milestone": true
+    }
+  ]
+}

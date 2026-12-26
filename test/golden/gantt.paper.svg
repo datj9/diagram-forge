@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1138" viewBox="0 0 1200 1138" lang="en" xml:lang="en" role="img" aria-labelledby="df-1klb0il-title df-1klb0il-desc">
+<title id="df-1klb0il-title">Platform migration &amp; cut-over</title><desc id="df-1klb0il-desc">Dense plan with &quot;quoted&quot; and long names gantt diagram. Tasks: Plan (section Prepare, 2027-02-01 to 2027-02-01); Regulatory reporting, reconciliation and archival programme for every regional business unit and external partner (section Prepare, 2027-02-02 to 2027-03-18, 100% done, after Plan); Provision environments (section Prepare, 2027-02-15 to 2027-03-16, 80% done); Ready to migrate (section Prepare, milestone on 2027-03-18, after Regulatory reporting, reconciliation and archival programme for every regional business unit and external partner); Schema &lt;v2&gt; changes (section Migrate customer data &amp; every historical record, 2027-03-17 to 2027-04-25, 35% done, after Provision environments); Bulk copy (section Migrate customer data &amp; every historical record, 2027-03-19 to 2027-05-17, 5.5% done, after Ready to migrate); Dual writes (section Migrate customer data &amp; every historical record, 2027-04-26 to 2027-07-09, after Schema &lt;v2&gt; changes); Verification (section Migrate customer data &amp; every historical record, 2027-05-18 to 2027-06-16, after Bulk copy); Change freeze (2027-07-26 to 2027-08-06); Cut-over weekend (2027-07-10 to 2027-07-11, after Dual writes); Decommission (2027-06-17 to 2027-09-14, after Verification); Programme closed (milestone on 2027-12-01). Today: 2027-05-10.</desc>
+<defs><marker id="df-1klb0il-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1200" height="1138" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1136" height="1082" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Platform migration &amp; cut-over</text>
+<text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Dense plan with &quot;quoted&quot; and long names</text>
+<line x1="336" y1="214" x2="336" y2="1072" stroke="#c9d0c5"/>
+<text x="337" y="184" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">2027</text>
+<text x="337" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Feb</text>
+<line x1="401.9" y1="214" x2="401.9" y2="1072" stroke="#c9d0c5"/>
+<text x="402.9" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Mar</text>
+<line x1="474.8" y1="214" x2="474.8" y2="1072" stroke="#c9d0c5"/>
+<text x="475.8" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Apr</text>
+<line x1="545.4" y1="214" x2="545.4" y2="1072" stroke="#c9d0c5"/>
+<text x="546.4" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">May</text>
+<line x1="618.4" y1="214" x2="618.4" y2="1072" stroke="#c9d0c5"/>
+<text x="619.4" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Jun</text>
+<line x1="689" y1="214" x2="689" y2="1072" stroke="#c9d0c5"/>
+<text x="690" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Jul</text>
+<line x1="761.9" y1="214" x2="761.9" y2="1072" stroke="#c9d0c5"/>
+<text x="762.9" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Aug</text>
+<line x1="834.9" y1="214" x2="834.9" y2="1072" stroke="#c9d0c5"/>
+<text x="835.9" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Sep</text>
+<line x1="905.5" y1="214" x2="905.5" y2="1072" stroke="#c9d0c5"/>
+<text x="906.5" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Oct</text>
+<line x1="978.4" y1="214" x2="978.4" y2="1072" stroke="#c9d0c5"/>
+<text x="979.4" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Nov</text>
+<line x1="1049" y1="214" x2="1049" y2="1072" stroke="#c9d0c5"/>
+<text x="1050" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#67726c">Dec</text>
+<line x1="1122" y1="214" x2="1122" y2="1072" stroke="#c9d0c5"/>
+<line x1="78" y1="214" x2="1122" y2="214" stroke="#67726c"/>
+<rect x="78" y="222" width="1044" height="28" rx="14" fill="#f7f4ed"/>
+<text x="92" y="240.7" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#126b5a">Prepare</text>
+<rect x="78" y="520" width="1044" height="28" rx="14" fill="#f7f4ed"/>
+<g><title>Migrate customer data &amp; every historical record</title><text x="92" y="538.7" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b4541f">Migrate customer data &amp; every…</text></g>
+<rect x="78" y="800" width="1044" height="28" rx="14" fill="#f7f4ed"/>
+<text x="92" y="818.7" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#7756b4">Other</text>
+<line x1="567.8" y1="210" x2="567.8" y2="1086" stroke="#17211d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="573.8" y="1086" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#17211d">Today</text>
+<path d="M338.5,295 L338.5,313.1 Q338.5,318.5 344,318.5 L344,318.5 Q349.4,318.5 349.4,324 L349.4,342" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<path d="M433.3,364 L433.3,380.4 Q433.3,387.5 440.4,387.5 L440.4,387.5 Q447.5,387.5 447.5,394.6 L447.5,450.4 Q447.5,452 445.9,452 L445.9,452 Q444.3,452 444.3,453.6 L444.3,471" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<path d="M428.5,433 L428.5,450.4 Q428.5,452 426.9,452 L426.9,452 Q425.3,452 425.3,453.6 L425.3,524 Q425.3,532 433.3,532 L442.5,532 Q450.5,532 450.5,540 L450.5,571" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<path d="M444.3,493 L444.3,520.6 Q444.3,527 437.9,527 L437.9,527 Q431.5,527 431.5,533.4 L431.5,604 Q431.5,612 439.5,612 L447.3,612 Q455.3,612 455.3,620 L455.3,631" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<path d="M522.7,593 L522.7,604 Q522.7,612 530.7,612 L585.4,612 Q593.4,612 593.4,620 L593.4,664 Q593.4,672 585.4,672 L552.7,672 Q544.7,672 544.7,680 L544.7,691" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<path d="M574.4,653 L574.4,660 Q574.4,667 567.4,667 L533.7,667 Q525.7,667 525.7,675 L525.7,724 Q525.7,732 533.7,732 L588.4,732 Q596.4,732 596.4,740 L596.4,751" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<path d="M699.2,713 L699.2,885.3 Q699.2,892 706,892 L706,892 Q712.7,892 712.7,898.8 L712.7,911" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<path d="M645,773 L645,944 Q645,952 653,952 L659,952 Q667,952 667,960 L667,971" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1klb0il-arrow)"/>
+<text x="78" y="281" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Plan</text>
+<text x="78" y="297.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">1 Feb</text>
+<rect x="336" y="273" width="5" height="22" rx="2.5" fill="#126b5a"/>
+<g><title>Regulatory reporting, reconciliation and archival programme for every regional business unit and external partner</title><text x="78" y="341" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d"><tspan x="78">Regulatory reporting,</tspan><tspan x="78" dy="18">reconciliation and archival…</tspan></text></g>
+<text x="78" y="375.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">2 Feb - 18 Mar, 100% done</text>
+<rect x="338.4" y="342" width="105.9" height="22" rx="11" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<rect x="343.4" y="347" width="95.9" height="12" rx="6" fill="#126b5a"/>
+<text x="78" y="419" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Provision environments</text>
+<text x="78" y="435.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">15 Feb - 16 Mar, 80% done</text>
+<rect x="368.9" y="411" width="70.6" height="22" rx="11" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<rect x="373.9" y="416" width="48.5" height="12" rx="6" fill="#126b5a"/>
+<text x="78" y="479" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Ready to migrate</text>
+<text x="78" y="495.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">18 Mar</text>
+<path d="M444.3,471 L455.3,482 L444.3,493 L433.3,482 Z" fill="#126b5a"/>
+<text x="78" y="579" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Schema &lt;v2&gt; changes</text>
+<text x="78" y="595.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">17 Mar - 25 Apr, 35% done</text>
+<rect x="439.5" y="571" width="94.2" height="22" rx="11" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<rect x="444.5" y="576" width="29.5" height="12" rx="6" fill="#b4541f"/>
+<text x="78" y="639" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Bulk copy</text>
+<text x="78" y="655.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">19 Mar - 17 May, 5.5% done</text>
+<rect x="444.3" y="631" width="141.1" height="22" rx="11" fill="#fffdf8" stroke="#b4541f" stroke-width="2"/>
+<rect x="449.3" y="636" width="7.2" height="12" rx="3.6" fill="#b4541f"/>
+<text x="78" y="699" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Dual writes</text>
+<text x="78" y="715.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">26 Apr - 9 Jul</text>
+<rect x="533.7" y="691" width="176.5" height="22" rx="11" fill="#b4541f"/>
+<text x="78" y="759" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Verification</text>
+<text x="78" y="775.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">18 May - 16 Jun</text>
+<rect x="585.4" y="751" width="70.6" height="22" rx="11" fill="#b4541f"/>
+<text x="78" y="859" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Change freeze</text>
+<text x="78" y="875.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">26 Jul - 6 Aug</text>
+<rect x="747.8" y="851" width="28.3" height="22" rx="11" fill="#7756b4"/>
+<text x="78" y="919" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Cut-over weekend</text>
+<text x="78" y="935.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">10 Jul - 11 Jul</text>
+<rect x="710.2" y="911" width="5" height="22" rx="2.5" fill="#7756b4"/>
+<text x="78" y="979" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Decommission</text>
+<text x="78" y="995.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">17 Jun - 14 Sep</text>
+<rect x="656" y="971" width="211.8" height="22" rx="11" fill="#7756b4"/>
+<text x="78" y="1039" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Programme closed</text>
+<text x="78" y="1055.3" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">1 Dec</text>
+<path d="M1051.4,1031 L1062.4,1042 L1051.4,1053 L1040.4,1042 Z" fill="#7756b4"/>
+</svg>

@@ -1,0 +1,138 @@
+{
+  "type": "sankey",
+  "title": "Energy balance & losses",
+  "subtitle": "Long names, tiny flows and links that skip columns",
+  "nodes": [
+    {
+      "id": "gas",
+      "label": "Natural gas"
+    },
+    {
+      "id": "wind",
+      "label": "Offshore and onshore wind generation across every region"
+    },
+    {
+      "id": "solar",
+      "label": "Solar"
+    },
+    {
+      "id": "import",
+      "label": "Imports <EU>"
+    },
+    {
+      "id": "grid",
+      "label": "Electricity grid"
+    },
+    {
+      "id": "heat",
+      "label": "District heating & combined heat and power stations"
+    },
+    {
+      "id": "store",
+      "label": "Battery storage"
+    },
+    {
+      "id": "homes",
+      "label": "Homes"
+    },
+    {
+      "id": "industry",
+      "label": "Industry"
+    },
+    {
+      "id": "transport",
+      "label": "Transport"
+    },
+    {
+      "id": "loss",
+      "label": "Conversion losses"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gas",
+      "to": "grid",
+      "value": 182.4
+    },
+    {
+      "from": "gas",
+      "to": "heat",
+      "value": 95
+    },
+    {
+      "from": "gas",
+      "to": "industry",
+      "value": 61.25
+    },
+    {
+      "from": "wind",
+      "to": "grid",
+      "value": 140
+    },
+    {
+      "from": "solar",
+      "to": "grid",
+      "value": 38.5
+    },
+    {
+      "from": "solar",
+      "to": "homes",
+      "value": 9
+    },
+    {
+      "from": "import",
+      "to": "grid",
+      "value": 0.4
+    },
+    {
+      "from": "grid",
+      "to": "store",
+      "value": 22
+    },
+    {
+      "from": "store",
+      "to": "homes",
+      "value": 14
+    },
+    {
+      "from": "store",
+      "to": "transport",
+      "value": 6.5
+    },
+    {
+      "from": "store",
+      "to": "loss",
+      "value": 1.5
+    },
+    {
+      "from": "grid",
+      "to": "homes",
+      "value": 118
+    },
+    {
+      "from": "grid",
+      "to": "industry",
+      "value": 130
+    },
+    {
+      "from": "grid",
+      "to": "transport",
+      "value": 41
+    },
+    {
+      "from": "grid",
+      "to": "loss",
+      "value": 50.3
+    },
+    {
+      "from": "heat",
+      "to": "homes",
+      "value": 58
+    },
+    {
+      "from": "heat",
+      "to": "loss",
+      "value": 37
+    }
+  ]
+}

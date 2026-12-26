@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1199" viewBox="0 0 1200 1199" lang="en" xml:lang="en" role="img" aria-labelledby="df-1j5mr1m-title df-1j5mr1m-desc">
+<title id="df-1j5mr1m-title">Rendering pipeline &amp; plugins</title><desc id="df-1j5mr1m-desc">All six relation kinds class diagram. Classes: Node [abstract] (attributes # id: string, # parent: Node | null; methods + render(context: RenderingContext, options: Partial&lt;RenderOptions&gt;, abortSignal?: AbortSignal): Promise&lt;RenderResult&gt;, + bounds(): Rect); Group (attributes - children: Node[]; methods + add(child: Node): void); TextRun (attributes + content: string); ImageTile; Plugin [interface] (methods + apply(scene: Scene): Scene); ShadowPlugin (methods + apply(scene: Scene): Scene); Scene (attributes + width: number, + height: number); Theme (attributes + colors: Map&lt;string, string&gt;); AbstractConfigurablePortableDocumentExporterFactoryBean (methods + export(scene: Scene): Uint8Array). Relations: Group inherits from Node; TextRun inherits from Node; ImageTile inherits from Node; ShadowPlugin implements Plugin; Scene is composed of Node (root); Scene aggregates Theme (styled by); AbstractConfigurablePortableDocumentExporterFactoryBean depends on Scene (reads); Plugin depends on Scene; Node is associated with Node (next sibling); AbstractConfigurablePortableDocumentExporterFactoryBean is associated with Theme.</desc>
+<rect x="0" y="0" width="1200" height="1199" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1136" height="1143" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Rendering pipeline &amp; plugins</text>
+<text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">All six relation kinds</text>
+<rect x="629" y="753" width="322" height="188" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
+<text x="790" y="776.8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">«abstract»</text>
+<text x="790" y="796.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Node</text>
+<line x1="629" y1="812" x2="951" y2="812" stroke="#7756b4"/>
+<text x="645" y="834.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d"># id: string</text>
+<text x="645" y="855.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d"># parent: Node | null</text>
+<line x1="629" y1="868" x2="951" y2="868" stroke="#7756b4"/>
+<g><title>+ render(context: RenderingContext, options: Partial&lt;RenderOptions&gt;, abortSignal?: AbortSignal): Promise&lt;RenderResult&gt;</title><text x="645" y="890.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d"><tspan x="645">+ render(context: RenderingContext, options:</tspan><tspan x="645" dy="17">Partial&lt;RenderOptions&gt;, abortSignal?:…</tspan></text></g>
+<text x="645" y="928.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ bounds(): Rect</text>
+<rect x="557.5" y="1025" width="185" height="112" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="650" y="1051.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Group</text>
+<line x1="557.5" y1="1067" x2="742.5" y2="1067" stroke="#126b5a"/>
+<text x="573.5" y="1089.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">- children: Node[]</text>
+<line x1="557.5" y1="1102" x2="742.5" y2="1102" stroke="#126b5a"/>
+<text x="573.5" y="1124.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ add(child: Node): void</text>
+<rect x="790.5" y="1025" width="160" height="77" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="870.5" y="1051.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">TextRun</text>
+<line x1="790.5" y1="1067" x2="950.5" y2="1067" stroke="#126b5a"/>
+<text x="806.5" y="1089.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ content: string</text>
+<rect x="349.5" y="1025" width="160" height="42" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="429.5" y="1051.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">ImageTile</text>
+<rect x="451.2" y="337" width="221" height="94" rx="13" fill="#fffdf8" stroke="#7756b4" stroke-width="2"/>
+<text x="561.7" y="360.8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">«interface»</text>
+<text x="561.7" y="380.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Plugin</text>
+<line x1="451.2" y1="396" x2="672.2" y2="396" stroke="#7756b4"/>
+<text x="467.2" y="418.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ apply(scene: Scene): Scene</text>
+<rect x="414.3" y="499" width="221" height="77" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="524.8" y="525.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">ShadowPlugin</text>
+<line x1="414.3" y1="541" x2="635.3" y2="541" stroke="#126b5a"/>
+<text x="430.3" y="563.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ apply(scene: Scene): Scene</text>
+<rect x="683.3" y="499" width="160" height="98" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="763.3" y="525.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Scene</text>
+<line x1="683.3" y1="541" x2="843.3" y2="541" stroke="#126b5a"/>
+<text x="699.3" y="563.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ width: number</text>
+<text x="699.3" y="584.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ height: number</text>
+<rect x="249" y="753" width="217" height="77" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="357.5" y="779.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Theme</text>
+<line x1="249" y1="795" x2="466" y2="795" stroke="#126b5a"/>
+<text x="265" y="817.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ colors: Map&lt;string, string&gt;</text>
+<rect x="571.3" y="172" width="328" height="97" rx="13" fill="#fffdf8" stroke="#126b5a" stroke-width="2"/>
+<text x="735.3" y="198.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d"><tspan x="735.3">AbstractConfigurablePortableDocument</tspan><tspan x="735.3" dy="20">ExporterFactoryBean</tspan></text>
+<line x1="571.3" y1="234" x2="899.3" y2="234" stroke="#126b5a"/>
+<text x="587.3" y="256.2" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#17211d">+ export(scene: Scene): Uint8Array</text>
+<path d="M650,1025 L650,999 Q650,991 658,991 L782,991 Q790,991 790,983 L790,941" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M790,941 L799,957 L781,957 Z" fill="#fffdf8" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M870.5,1025 L870.5,941" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M870.5,941 L879.5,957 L861.5,957 Z" fill="#fffdf8" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M429.5,1025 L429.5,983 Q429.5,975 437.5,975 L701.5,975 Q709.5,975 709.5,967 L709.5,941" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M709.5,941 L718.5,957 L700.5,957 Z" fill="#fffdf8" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M524.8,499 L524.8,431" fill="none" stroke="#67726c" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M524.8,431 L533.8,447 L515.8,447 Z" fill="#fffdf8" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M790,597 L790,753" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M790,597 L797,608 L790,619 L783,608 Z" fill="#67726c" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M736.7,597 L736.7,623 Q736.7,631 728.7,631 L401.7,631 Q393.7,631 393.7,639 L393.7,753" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M736.7,597 L743.7,608 L736.7,619 L729.7,608 Z" fill="#fffdf8" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M790,269 L790,499" fill="none" stroke="#67726c" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M783,487 L790,499 L797,487" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M598.5,431 L598.5,457 Q598.5,465 606.5,465 L728.7,465 Q736.7,465 736.7,473 L736.7,499" fill="none" stroke="#67726c" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M729.7,487 L736.7,499 L743.7,487" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M629,815.7 L603,815.7 Q595,815.7 595,823.7 L595,870.3 Q595,878.3 603,878.3 L629,878.3" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M617,885.3 L629,878.3 L617,871.3" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M680.7,269 L680.7,295 Q680.7,303 672.7,303 L342.7,303 Q334.7,303 334.7,311 L334.7,712.3 Q334.7,719 328,719 L328,719 Q321.3,719 321.3,725.7 L321.3,753" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M314.3,741 L321.3,753 L328.3,741" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round"/>
+<rect x="772.5" y="665" width="35" height="20" fill="#fffdf8"/>
+<text x="790" y="679.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">root</text>
+<rect x="361.7" y="665" width="64" height="20" fill="#fffdf8"/>
+<text x="393.7" y="679.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">styled by</text>
+<rect x="768.5" y="374" width="43" height="20" fill="#fffdf8"/>
+<text x="790" y="388.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">reads</text>
+<rect x="514" y="837" width="79" height="20" fill="#fffdf8"/>
+<text x="553.5" y="851.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">next sibling</text>
+</svg>

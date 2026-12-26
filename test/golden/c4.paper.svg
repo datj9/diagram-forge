@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1966" viewBox="0 0 1200 1966" lang="en" xml:lang="en" role="img" aria-labelledby="df-1iuefhb-title df-1iuefhb-desc">
+<title id="df-1iuefhb-title">Order service components</title><desc id="df-1iuefhb-desc">Two boundaries, long names and external systems c4 component diagram. Elements: Shopper (person): Buys things &amp; returns some of them; Support agent (person); Storefront (container, Next.js, inside Edge); API gateway (container, Envoy, inside Edge): Authentication, rate limits and routing for every public request that reaches the platform, including partner and internal tools; Order controller (component, NestJS, inside Order service &lt;core&gt; &amp; fulfilment orchestration); Pricing engine (component, inside Order service &lt;core&gt; &amp; fulfilment orchestration): Discounts and tax; Order repository (component, TypeORM, inside Order service &lt;core&gt; &amp; fulfilment orchestration); Orders (database, PostgreSQL 17, inside Order service &lt;core&gt; &amp; fulfilment orchestration); Event bus (system, Kafka); Tax rates provider (external): Rates by postcode; Email (external). Connections: Shopper → Storefront (Browses via HTTPS); Support agent → API gateway (Fixes orders); Storefront → API gateway (Calls via JSON); API gateway → Order controller (Forwards authenticated requests with a signed identity header via gRPC); Order controller → Pricing engine (Prices); Order controller → Order repository; Order repository → Orders (Reads and writes via SQL); Pricing engine → Tax rates provider (Looks up via HTTPS); Order controller → Event bus (Publishes); Event bus → Email (Triggers); API gateway → Event bus (via Access log).</desc>
+<defs><marker id="df-1iuefhb-arrow" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#67726c"/></marker></defs><rect x="0" y="0" width="1200" height="1966" fill="#f7f4ed"/>
+<rect x="32" y="28" width="1136" height="1910" rx="26" fill="#fffdf8" stroke="#c9d0c5"/>
+<text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#17211d">Order service components</text>
+<text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#67726c">Two boundaries, long names and external systems</text>
+<rect x="352.5" y="427" width="309" height="413" rx="16" fill="none" stroke="#67726c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="305" y="986" width="464" height="553" rx="16" fill="none" stroke="#67726c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="347" y="172" width="249" height="134" rx="13" fill="#f7f4ed" stroke="#7756b4" stroke-width="2"/>
+<circle cx="471.5" cy="193" r="8" fill="#7756b4"/>
+<path d="M456.5,221 A15,15 0 0 1 486.5,221 Z" fill="#7756b4"/>
+<text x="471.5" y="245.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Shopper</text>
+<text x="471.5" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#7756b4">[Person]</text>
+<text x="471.5" y="287.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Buys things &amp; returns some of them</text>
+<rect x="644" y="196" width="190" height="110" rx="13" fill="#f7f4ed" stroke="#7756b4" stroke-width="2"/>
+<circle cx="739" cy="217" r="8" fill="#7756b4"/>
+<path d="M724,245 A15,15 0 0 1 754,245 Z" fill="#7756b4"/>
+<text x="739" y="269.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Support agent</text>
+<text x="739" y="287.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#7756b4">[Person]</text>
+<rect x="376.5" y="500" width="190" height="66" rx="13" fill="#f7f4ed" stroke="#126b5a" stroke-width="2"/>
+<text x="471.5" y="529.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Storefront</text>
+<text x="471.5" y="547.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#126b5a">[Container: Next.js]</text>
+<rect x="388.5" y="678" width="249" height="138" rx="13" fill="#f7f4ed" stroke="#126b5a" stroke-width="2"/>
+<text x="513" y="707.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">API gateway</text>
+<text x="513" y="725.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#126b5a">[Container: Envoy]</text>
+<text x="513" y="749.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c"><tspan x="513">Authentication, rate limits and</tspan><tspan x="513" dy="16">routing for every public request that</tspan><tspan x="513" dy="16">reaches the platform, including</tspan><tspan x="513" dy="16">partner and internal tools</tspan></text>
+<rect x="376.5" y="1077" width="190" height="66" rx="13" fill="#f7f4ed" stroke="#126b5a" stroke-width="2"/>
+<text x="471.5" y="1106.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Order controller</text>
+<text x="471.5" y="1124.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#126b5a">[Component: NestJS]</text>
+<rect x="329" y="1303" width="190" height="90" rx="13" fill="#f7f4ed" stroke="#126b5a" stroke-width="2"/>
+<text x="424" y="1332.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Pricing engine</text>
+<text x="424" y="1350.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#126b5a">[Component]</text>
+<text x="424" y="1374.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Discounts and tax</text>
+<rect x="528" y="1203" width="190" height="66" rx="13" fill="#f7f4ed" stroke="#126b5a" stroke-width="2"/>
+<text x="623" y="1232.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Order repository</text>
+<text x="623" y="1250.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#126b5a">[Component: TypeORM]</text>
+<path d="M528,1440 A95,13 0 0 1 718,1440 L718,1502 A95,13 0 0 1 528,1502 Z" fill="#f7f4ed" stroke="#b4541f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M528,1440 A95,13 0 0 0 718,1440" fill="none" stroke="#b4541f" stroke-width="2" stroke-linejoin="round"/>
+<text x="623" y="1478.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Orders</text>
+<text x="623" y="1496.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#b4541f">[Database: PostgreSQL 17]</text>
+<rect x="680.7" y="1668" width="190" height="66" rx="13" fill="#f7f4ed" stroke="#126b5a" stroke-width="2"/>
+<text x="775.7" y="1697.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Event bus</text>
+<text x="775.7" y="1715.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#126b5a">[Software System: Kafka]</text>
+<rect x="329" y="1660" width="190" height="90" rx="13" fill="#f7f4ed" stroke="#67726c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="424" y="1689.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Tax rates provider</text>
+<text x="424" y="1707.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[External System]</text>
+<text x="424" y="1731.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Rates by postcode</text>
+<rect x="680.7" y="1838" width="190" height="66" rx="13" fill="#f7f4ed" stroke="#67726c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="775.7" y="1867.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17211d">Email</text>
+<text x="775.7" y="1885.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[External System]</text>
+<path d="M471.5,306 L471.5,500" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M739,306 L739,388 Q739,396 731,396 L600.5,396 Q592.5,396 592.5,404 L592.5,648 Q592.5,656 584.5,656 L562.5,656 Q554.5,656 554.5,664 L554.5,678" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M471.5,566 L471.5,678" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M471.5,816 L471.5,1077" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M424,1143 L424,1303" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M471.5,1143 L471.5,1173 Q471.5,1181 479.5,1181 L615,1181 Q623,1181 623,1189 L623,1203" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M623,1269 L623,1427" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M424,1393 L424,1660" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M519,1143 L519,1157 Q519,1165 527,1165 L736,1165 Q744,1165 744,1173 L744,1668" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M775.7,1734 L775.7,1838" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<path d="M554.5,816 L554.5,863 Q554.5,871 562.5,871 L848,871 Q856,871 856,879 L856,1630 Q856,1638 848,1638 L815.3,1638 Q807.3,1638 807.3,1646 L807.3,1668" fill="none" stroke="#67726c" stroke-width="2" stroke-linejoin="round" marker-end="url(#df-1iuefhb-arrow)"/>
+<rect x="364.5" y="435" width="69" height="37" fill="#fffdf8"/>
+<text x="368.5" y="451" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d">Edge</text>
+<text x="368.5" y="466.5" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[Container]</text>
+<rect x="477" y="994" width="236" height="55" fill="#fffdf8"/>
+<text x="481" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17211d"><tspan x="481">Order service &lt;core&gt; &amp; fulfilment</tspan><tspan x="481" dy="18">orchestration</tspan></text>
+<text x="481" y="1043.5" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[Container]</text>
+<rect x="440.5" y="340" width="62" height="34" fill="#fffdf8"/>
+<text x="471.5" y="354.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Browses</text>
+<text x="471.5" y="369" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[HTTPS]</text>
+<rect x="697" y="347" width="84" height="20" fill="#fffdf8"/>
+<text x="739" y="361.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Fixes orders</text>
+<rect x="447" y="600" width="49" height="34" fill="#fffdf8"/>
+<text x="471.5" y="614.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Calls</text>
+<text x="471.5" y="629" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[JSON]</text>
+<rect x="393.5" y="893" width="156" height="50" fill="#fffdf8"/>
+<g><title>Forwards authenticated requests with a signed identity header</title><text x="471.5" y="907.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c"><tspan x="471.5">Forwards authenticated</tspan><tspan x="471.5" dy="16">requests with a signed…</tspan></text></g>
+<text x="471.5" y="938" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[gRPC]</text>
+<rect x="400" y="1226" width="48" height="20" fill="#fffdf8"/>
+<text x="424" y="1240.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Prices</text>
+<rect x="567" y="1331" width="112" height="34" fill="#fffdf8"/>
+<text x="623" y="1345.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Reads and writes</text>
+<text x="623" y="1360" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[SQL]</text>
+<rect x="391.5" y="1582" width="65" height="34" fill="#fffdf8"/>
+<text x="424" y="1596.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Looks up</text>
+<text x="424" y="1611" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[HTTPS]</text>
+<rect x="709.5" y="1589" width="69" height="20" fill="#fffdf8"/>
+<text x="744" y="1603.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Publishes</text>
+<rect x="745.7" y="1784" width="60" height="20" fill="#fffdf8"/>
+<text x="775.7" y="1798.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#67726c">Triggers</text>
+<rect x="817" y="1253.5" width="78" height="18" fill="#fffdf8"/>
+<text x="856" y="1266.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#67726c">[Access log]</text>
+</svg>

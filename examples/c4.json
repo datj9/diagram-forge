@@ -1,0 +1,26 @@
+{
+  "type": "c4",
+  "level": "container",
+  "title": "Internet banking containers",
+  "subtitle": "What runs where, and how customers reach it",
+  "nodes": [
+    { "id": "customer", "label": "Retail customer", "kind": "person", "description": "Holds one or more personal accounts" },
+    { "id": "web", "label": "Web app", "kind": "container", "technology": "React", "description": "Balances, transfers and statements in the browser", "boundary": "Internet banking" },
+    { "id": "mobile", "label": "Mobile app", "kind": "container", "technology": "Swift, Kotlin", "description": "The daily subset of the web features", "boundary": "Internet banking" },
+    { "id": "api", "label": "Banking API", "kind": "container", "technology": "Node.js", "description": "Business rules behind one JSON interface", "boundary": "Internet banking" },
+    { "id": "worker", "label": "Statement worker", "kind": "container", "technology": "Python", "description": "Builds monthly statements overnight", "boundary": "Internet banking" },
+    { "id": "database", "label": "Accounts database", "kind": "database", "technology": "PostgreSQL", "description": "Users, sessions and the audit log", "boundary": "Internet banking" },
+    { "id": "core", "label": "Core banking", "kind": "external", "technology": "Mainframe", "description": "System of record for every balance" },
+    { "id": "mail", "label": "Email provider", "kind": "external", "description": "Delivers statements and alerts" }
+  ],
+  "edges": [
+    { "from": "customer", "to": "web", "label": "Views balances", "technology": "HTTPS" },
+    { "from": "customer", "to": "mobile", "label": "Pays on the go" },
+    { "from": "web", "to": "api", "label": "Calls", "technology": "JSON/HTTPS" },
+    { "from": "mobile", "to": "api", "label": "Calls", "technology": "JSON/HTTPS" },
+    { "from": "api", "to": "database", "label": "Reads and writes", "technology": "SQL" },
+    { "from": "worker", "to": "database", "label": "Reads", "technology": "SQL" },
+    { "from": "api", "to": "core", "label": "Posts transfers", "technology": "MQ" },
+    { "from": "worker", "to": "mail", "label": "Sends statements", "technology": "SMTP" }
+  ]
+}

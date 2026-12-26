@@ -1,0 +1,134 @@
+{
+  "type": "class",
+  "title": "Rendering pipeline & plugins",
+  "subtitle": "All six relation kinds",
+  "classes": [
+    {
+      "id": "node",
+      "label": "Node",
+      "stereotype": "abstract",
+      "attributes": [
+        "# id: string",
+        "# parent: Node | null"
+      ],
+      "methods": [
+        "+ render(context: RenderingContext, options: Partial<RenderOptions>, abortSignal?: AbortSignal): Promise<RenderResult>",
+        "+ bounds(): Rect"
+      ]
+    },
+    {
+      "id": "group",
+      "label": "Group",
+      "attributes": [
+        "- children: Node[]"
+      ],
+      "methods": [
+        "+ add(child: Node): void"
+      ]
+    },
+    {
+      "id": "text",
+      "label": "TextRun",
+      "attributes": [
+        "+ content: string"
+      ]
+    },
+    {
+      "id": "image",
+      "label": "ImageTile"
+    },
+    {
+      "id": "plugin",
+      "label": "Plugin",
+      "stereotype": "interface",
+      "methods": [
+        "+ apply(scene: Scene): Scene"
+      ]
+    },
+    {
+      "id": "shadow",
+      "label": "ShadowPlugin",
+      "methods": [
+        "+ apply(scene: Scene): Scene"
+      ]
+    },
+    {
+      "id": "scene",
+      "label": "Scene",
+      "attributes": [
+        "+ width: number",
+        "+ height: number"
+      ]
+    },
+    {
+      "id": "theme",
+      "label": "Theme",
+      "attributes": [
+        "+ colors: Map<string, string>"
+      ]
+    },
+    {
+      "id": "exporter",
+      "label": "AbstractConfigurablePortableDocumentExporterFactoryBean",
+      "methods": [
+        "+ export(scene: Scene): Uint8Array"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "group",
+      "to": "node",
+      "kind": "inheritance"
+    },
+    {
+      "from": "text",
+      "to": "node",
+      "kind": "inheritance"
+    },
+    {
+      "from": "image",
+      "to": "node",
+      "kind": "inheritance"
+    },
+    {
+      "from": "shadow",
+      "to": "plugin",
+      "kind": "implementation"
+    },
+    {
+      "from": "scene",
+      "to": "node",
+      "kind": "composition",
+      "label": "root"
+    },
+    {
+      "from": "scene",
+      "to": "theme",
+      "kind": "aggregation",
+      "label": "styled by"
+    },
+    {
+      "from": "exporter",
+      "to": "scene",
+      "kind": "dependency",
+      "label": "reads"
+    },
+    {
+      "from": "plugin",
+      "to": "scene",
+      "kind": "dependency"
+    },
+    {
+      "from": "node",
+      "to": "node",
+      "kind": "association",
+      "label": "next sibling"
+    },
+    {
+      "from": "exporter",
+      "to": "theme",
+      "kind": "association"
+    }
+  ]
+}

@@ -6,12 +6,14 @@
     {
       "id": "a",
       "label": "漢字ラベル",
-      "group": "Discover"
+      "group": "Discover",
+      "score": 3
     },
     {
       "id": "b",
       "label": "Happy 😀",
-      "group": "Try"
+      "group": "Try",
+      "score": 4.5
     },
     {
       "id": "c",
@@ -21,7 +23,8 @@
     {
       "id": "d",
       "label": "Owner's loop",
-      "group": "Keep"
+      "group": "Keep",
+      "score": 2
     }
   ],
   "edges": [
@@ -38,6 +41,11 @@
     {
       "from": "c",
       "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "b",
+      "label": "comes back"
     }
   ]
 }

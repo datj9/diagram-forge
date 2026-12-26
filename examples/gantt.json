@@ -1,0 +1,17 @@
+{
+  "type": "gantt",
+  "title": "Mobile checkout rebuild",
+  "subtitle": "From research to general availability in the first half of 2027",
+  "today": "2027-02-17",
+  "tasks": [
+    { "id": "interviews", "label": "Customer interviews", "section": "Discovery", "start": "2027-01-04", "end": "2027-01-22", "progress": 100 },
+    { "id": "flows", "label": "Flows and prototype", "section": "Discovery", "after": "interviews", "days": 21, "progress": 100 },
+    { "id": "signoff", "label": "Design sign-off", "section": "Discovery", "after": "flows", "milestone": true },
+    { "id": "app", "label": "Checkout screens", "section": "Build", "after": "signoff", "days": 42, "progress": 10 },
+    { "id": "api", "label": "Payment API", "section": "Build", "start": "2027-01-25", "end": "2027-03-12", "progress": 55 },
+    { "id": "wallets", "label": "Apple Pay and Google Pay", "section": "Build", "after": "api", "days": 28 },
+    { "id": "security", "label": "Security review", "section": "Launch", "after": "app", "days": 14 },
+    { "id": "beta", "label": "Closed beta", "section": "Launch", "after": "wallets", "days": 21 },
+    { "id": "launch", "label": "General availability", "section": "Launch", "after": "beta", "milestone": true }
+  ]
+}

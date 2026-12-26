@@ -5,19 +5,24 @@
   "items": [
     {
       "label": "Q1",
-      "detail": "Owner's foundation work: stabilise the platform & retire the legacy batch jobs before any new feature work starts here.."
+      "detail": "Owner's foundation work: stabilise the platform & retire the legacy batch jobs before any new feature work starts here..",
+      "phase": "Now"
     },
     {
       "label": "Q2 growth",
-      "detail": "Scale out"
+      "detail": "Scale out",
+      "phase": "Next",
+      "date": "Q2 2026"
     },
     {
       "label": "R&D",
-      "detail": "Explore"
+      "detail": "Explore",
+      "phase": "Later"
     },
     {
       "label": "Platform reliability, observability and incident response programme for every regional business unit and partner",
-      "detail": "Owner's multi-quarter programme: stabilise and measure stabilise and measure stabilise and measure stabilise and measure stabilise and measure stabili"
+      "detail": "Owner's multi-quarter programme: stabilise and measure stabilise and measure stabilise and measure stabilise and measure stabilise and measure stabili",
+      "phase": "Now"
     }
   ]
 }

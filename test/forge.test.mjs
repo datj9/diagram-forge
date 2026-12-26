@@ -2,6 +2,8 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { document, listThemes, render, supportedTypes, validate } from '../lib/forge.mjs';
+import { bodyOf, findText } from './support/scene.mjs';
+import { validateEdges } from '../lib/validation.mjs';
 import { cardRects } from './support/svg.mjs';
 
 const architecture = { type: 'architecture', title: 'Test system', nodes: [{ id: 'a', label: 'App' }, { id: 'b', label: 'API' }], edges: [{ from: 'a', to: 'b', label: 'calls' }] };
@@ -16,7 +18,7 @@ const contrast = (first, second) => {
   return (lighter + 0.05) / (darker + 0.05);
 };
 
-test('supports the promised visual vocabulary', () => assert.deepEqual(supportedTypes(), ['architecture', 'dataflow', 'workflow', 'sequence', 'lifecycle', 'timeline', 'roadmap', 'hierarchy', 'journey', 'comparison', 'matrix', 'chart']));
+test('supports the promised visual vocabulary', () => assert.deepEqual(supportedTypes(), ['architecture', 'dataflow', 'workflow', 'sequence', 'lifecycle', 'timeline', 'roadmap', 'hierarchy', 'journey', 'comparison', 'matrix', 'chart', 'gantt', 'quadrant', 'sankey', 'er', 'class', 'c4']));
 test('renders a standalone accessible SVG document', () => {
   const html = document(architecture, { theme: 'midnight' });
   assert.match(html, /<!doctype html>/);
@@ -24,20 +26,6 @@ test('renders a standalone accessible SVG document', () => {
   assert.ok(html.includes('<title>Test system · Diagram Forge</title>'));
 });
 test('rejects unknown graph endpoints', () => assert.match(validate({ ...architecture, edges: [{ from: 'a', to: 'missing' }] }).join(' '), /unknown node/));
-
-const GRAPH_TYPES = supportedTypes().filter(type => !EDITORIAL.includes(type));
-const normalise = (svg, type) => svg.replace(/df-[a-z0-9]+/g, 'df-ID').replaceAll(`${type} diagram`, 'TYPE diagram');
-const renderAlias = (type, body) => normalise(render({ type, title: 'Same', ...body }), type);
-
-const graphBody = { nodes: [{ id: 'a', label: 'Alpha' }, { id: 'b', label: 'Beta' }], edges: [{ from: 'a', to: 'b' }] };
-const itemsBody = { items: [{ label: 'One', value: 1 }, { label: 'Two', value: 2 }] };
-
-test('all graph alias types render the same output', () => {
-  const graphSvgs = GRAPH_TYPES.map(type => renderAlias(type, graphBody));
-  for (const svg of graphSvgs) assert.equal(svg, graphSvgs[0]);
-});
-test('timeline and roadmap render the same output', () => assert.equal(renderAlias('timeline', itemsBody), renderAlias('roadmap', itemsBody)));
-test('comparison and chart render the same output', () => assert.equal(renderAlias('comparison', itemsBody), renderAlias('chart', itemsBody)));
 
 test('rows grow to fit their tallest group so cards never overlap the next row', () => {
   const nodes = [
@@ -102,10 +90,20 @@ test('malformed models yield validation errors, never raw throws', () => {
   assert.match(validate(malformed[3]).join(' '), /nodes\[0\]\.group/);
 });
 
-test('accepts id 0 and rejects self-loop edges', () => {
+test('accepts id 0', () => {
   const nodes = [{ id: 0, label: 'Zero' }, { id: 1, label: 'One' }];
   assert.deepEqual(validate({ type: 'workflow', title: 't', nodes, edges: [{ from: 0, to: 1 }] }), []);
-  assert.match(validate({ type: 'workflow', title: 't', nodes, edges: [{ from: 1, to: 1 }] }).join(' '), /edges\[0\] is a self-loop/);
+});
+
+test('self-loops are drawn by the graph layout and rejected unless a type opts in', () => {
+  const nodes = [{ id: 0, label: 'Zero' }, { id: 1, label: 'One' }];
+  const model = { type: 'architecture', title: 't', nodes, edges: [{ from: 1, to: 1, label: 'retry' }] };
+  assert.deepEqual(validate(model), []);
+  const [loop] = edgePoints(render(model));
+  assert.notDeepEqual(loop[0], loop.at(-1));
+  const errors = [];
+  validateEdges(model, new Set([0, 1]), errors);
+  assert.deepEqual(errors, ['edges[0] is a self-loop on "1"; self-loops are not supported.']);
 });
 
 test('handles very large inputs without stack overflow', () => {
@@ -142,10 +140,9 @@ test('edge labels carry a halo and fonts have generic fallbacks', () => {
 });
 
 test('roadmap label and detail never share a position', () => {
-  const svg = render({ type: 'roadmap', title: 'Plan', items: [{ label: 'A very long roadmap label that goes on and on', detail: 'Later', value: 1 }] });
-  const label = svg.match(/<text x="(\d+)" y="(\d+)"[^>]*>A very long/);
-  const detail = svg.match(/<text x="(\d+)" y="(\d+)"[^>]*>Later</);
-  assert.ok(Math.abs(Number(label[2]) - Number(detail[2])) >= 16);
+  const body = bodyOf({ type: 'roadmap', title: 'Plan', items: [{ label: 'A very long roadmap label that goes on and on', detail: 'Later', value: 1 }] });
+  const label = findText(body, 'A very long'), detail = findText(body, 'Later');
+  assert.ok(detail.y - (label.y + (label.lines.length - 1) * label.lineHeight) >= 16);
 });
 
 test('edges and group labels meet WCAG contrast in every theme', () => {
@@ -275,7 +272,7 @@ test('arrowheads never stack and edges never cross an unrelated card', () => {
 });
 
 test('cards in one column share a width so vertical arrows sit on every card centre line', () => {
-  const svg = render({ type: 'workflow', title: 'Column', nodes: [{ id: 'a', label: '20 API', group: 'G' }, { id: 'b', label: '08 Series nen tang', group: 'G' }, { id: 'c', label: 'Co dien: 02,03,04,07,06,05,01', group: 'G' }], edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }] });
+  const svg = render({ type: 'architecture', title: 'Column', nodes: [{ id: 'a', label: '20 API', group: 'G' }, { id: 'b', label: '08 Series nen tang', group: 'G' }, { id: 'c', label: 'Co dien: 02,03,04,07,06,05,01', group: 'G' }], edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }] });
   const cards = cardRects(svg);
   assert.equal(new Set(cards.map(card => card.w)).size, 1);
   for (const points of edgePoints(svg)) assert.equal(points[0][0], cards[0].x + cards[0].w / 2);
@@ -329,5 +326,38 @@ test('detour lanes never cross group labels', () => {
         assert.ok(!hit, `segment ${points[i - 1]} → ${points[i]} crosses a group label`);
       }
     }
+  }
+});
+
+test('display text of the wrong type is reported, never drawn or thrown', () => {
+  const hostile = { toString: 1 };
+  const nodes = [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }];
+  const graph = { type: 'architecture', title: 't', nodes };
+  for (const value of [hostile, { text: 'x' }, ['x'], true]) {
+    assert.deepEqual(validate({ ...graph, title: value }), ['A title is required.']);
+    assert.deepEqual(validate({ ...graph, subtitle: value }), ['model.subtitle must be text.']);
+    assert.deepEqual(validate({ ...graph, edges: [{ from: 'a', to: 'b', label: value }] }), ['edges[0].label must be text.']);
+    for (const key of ['label', 'name', 'detail', 'date']) assert.deepEqual(validate({ type: 'timeline', title: 't', items: [{ [key]: value }] }), [`items[0].${key} must be text.`]);
+    assert.deepEqual(validate({ type: 'gantt', title: 't', tasks: [{ id: 'a', label: 'A', days: 1, after: value }] }), ['tasks[0].after must be the id of another task.']);
+  }
+  assert.match(validate({ ...graph, type: hostile }).join(' '), /^Unsupported type \(not text\)/);
+  assert.deepEqual(validate({ ...graph, subtitle: '', edges: [{ from: 'a', to: 'b', label: null }] }), []);
+});
+
+test('graphs too dense to lay out in reasonable time are refused with the limit', () => {
+  const nodes = Array.from({ length: 50 }, (_, id) => ({ id, label: `N${id}` }));
+  const pairs = nodes.flatMap(({ id: from }) => nodes.filter(({ id }) => id > from).map(({ id: to }) => ({ from, to })));
+  for (const [type, limit] of [['architecture', 300], ['lifecycle', 1000], ['hierarchy', 1000]]) {
+    const model = count => ({ type, title: 't', nodes, edges: pairs.slice(0, count) });
+    assert.deepEqual(validate(model(limit)), [], type);
+    assert.deepEqual(validate(model(limit + 1)), [`${type} supports at most ${limit} edges, got ${limit + 1}.`]);
+  }
+});
+
+test('characters XML forbids are left out of SVG and HTML', () => {
+  const model = { ...architecture, title: 'a\u0001b\ud83dc\uffffd \u{1f600}\u00e9' };
+  for (const markup of [render(model), document(model)]) {
+    assert.ok(markup.includes('abcd \u{1f600}\u00e9</title>'));
+    assert.doesNotMatch(markup, /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|\p{Surrogate}/u);
   }
 });
