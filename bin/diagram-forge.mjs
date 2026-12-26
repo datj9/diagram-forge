@@ -2,27 +2,37 @@
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { document, listThemes, render, supportedTypes, validate } from '../lib/forge.mjs';
+import { document, listThemes, render, renderPdf, renderPng, supportedTypes, validate } from '../lib/forge.mjs';
+import { DEFAULT_SCALE, isValidScale, SCALE_RULE } from '../lib/render/png.mjs';
 
 const EXIT_FAILURE = 1;
 const EXIT_USAGE = 2;
 const DEFAULT_THEME = 'paper';
 const STDIO = '-';
+const PRODUCERS = {
+  html: (model, { theme }) => document(model, { theme }),
+  svg: (model, { theme }) => render(model, { theme }),
+  png: (model, { theme, scale }) => renderPng(model, { theme, scale }),
+  pdf: (model, { theme }) => renderPdf(model, { theme })
+};
+const FORMATS = Object.keys(PRODUCERS);
 
 const usage = `Diagram Forge
 
   diagram-forge check <model.json|->
-  diagram-forge render <model.json|-> <output.html|output.svg|-> [--theme <name>] [--format html|svg] [--force]
+  diagram-forge render <model.json|-> <output.html|.svg|.png|.pdf|-> [--theme <name>] [--format <kind>] [--scale <n>] [--force]
   diagram-forge types
 
 Options:
   --theme <name>   one of: ${listThemes().join(', ')} (default ${DEFAULT_THEME})
-  --format <kind>  html or svg; only for stdout output ("-"), otherwise taken from the file extension
+  --format <kind>  ${FORMATS.join(', ')}; only for stdout output ("-"), otherwise taken from the file extension
+  --scale <n>      png only: pixels per diagram unit, ${SCALE_RULE} (default ${DEFAULT_SCALE})
   --force          replace an existing output file
   -h, --help       show this help
   --version        show the version
 
-"-" reads the model from stdin or writes the artifact to stdout (html unless --format svg).
+"-" reads the model from stdin or writes the artifact to stdout (html unless --format says otherwise).
+png needs the optional package @resvg/resvg-js and pdf needs pdfkit; npm installs both by default.
 Exit codes: 0 success, 1 failure (bad JSON, invalid model, refused or failed write), 2 usage error.`;
 
 class UsageError extends Error {}
@@ -35,6 +45,7 @@ function parseCommandLine() {
       options: {
         theme: { type: 'string' },
         format: { type: 'string' },
+        scale: { type: 'string' },
         force: { type: 'boolean' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean' },
@@ -80,14 +91,21 @@ async function writeArtifact(outputPath, inputPath, artifact, force) {
 
 function pickFormat(outputPath, format) {
   if (outputPath === STDIO) {
-    if (format && !['html', 'svg'].includes(format)) throw new UsageError(`Unsupported --format "${format}"; use html or svg`);
+    if (format !== undefined && !FORMATS.includes(format)) throw new UsageError(`Unsupported --format "${format}"; use ${FORMATS.join(', ')}`);
     return format ?? 'html';
   }
-  if (format) throw new UsageError('--format only applies to stdout output ("-")');
+  if (format !== undefined) throw new UsageError('--format only applies to stdout output ("-")');
   const extension = extname(outputPath).toLowerCase();
-  if (extension === '.html') return 'html';
-  if (extension === '.svg') return 'svg';
-  throw new UsageError(`Unsupported output extension "${extension}"; use .html or .svg`);
+  if (FORMATS.includes(extension.slice(1))) return extension.slice(1);
+  throw new UsageError(`Unsupported output extension "${extension}"; use ${FORMATS.map(kind => `.${kind}`).join(', ')}`);
+}
+
+function pickScale(format, scale) {
+  if (scale === undefined) return DEFAULT_SCALE;
+  if (format !== 'png') throw new UsageError('--scale only applies to png output');
+  const parsed = scale.trim() === '' ? NaN : Number(scale);
+  if (!isValidScale(parsed)) throw new UsageError(`Invalid --scale "${scale}"; use ${SCALE_RULE}`);
+  return parsed;
 }
 
 async function main() {
@@ -107,6 +125,7 @@ async function main() {
   const theme = values.theme ?? DEFAULT_THEME;
   if (!listThemes().includes(theme)) throw new UsageError(`Unknown theme "${theme}"; choose one of: ${listThemes().join(', ')}`);
   const format = command === 'render' ? pickFormat(outputPath, values.format) : undefined;
+  const scale = pickScale(format, values.scale);
 
   let model;
   try { model = JSON.parse(await readInput(inputPath)); } catch (error) { throw new Error(`Could not read JSON: ${error.message}`); }
@@ -114,7 +133,7 @@ async function main() {
   if (errors.length) throw new Error(errors.map(message => `✗ ${message}`).join('\n'));
   if (command === 'check') { console.log(`✓ ${model.type}: ${model.title} is structurally valid`); return; }
 
-  const artifact = format === 'svg' ? render(model, { theme }) : document(model, { theme });
+  const artifact = await PRODUCERS[format](model, { theme, scale });
   if (outputPath === STDIO) { process.stdout.write(artifact); return; }
   await writeArtifact(outputPath, inputPath, artifact, values.force);
   console.log(`✓ Wrote ${outputPath} (${model.type}, ${theme})`);

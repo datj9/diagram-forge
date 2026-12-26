@@ -131,10 +131,10 @@ test('uppercase .SVG extension renders native SVG', () => {
 
 test('unsupported output extension is rejected and writes nothing', () => {
   const { directory, modelPath } = makeWorkspace();
-  const outputPath = join(directory, 'out.png');
+  const outputPath = join(directory, 'out.gif');
   const result = runCli(['render', modelPath, outputPath]);
   assert.equal(result.status, 2);
-  assert.match(result.stderr, /\.png/);
+  assert.match(result.stderr, /\.gif/);
   assert.equal(existsSync(outputPath), false);
 });
 
