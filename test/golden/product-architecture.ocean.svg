@@ -4,35 +4,38 @@
 <rect x="32" y="28" width="1136" height="424" rx="26" fill="#fbfdff" stroke="#bfd1dc"/>
 <text x="76" y="92" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#102b3b">Checkout platform</text>
 <text x="78" y="123" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#597282">An evidence-friendly system view with a presentation-grade finish</text>
-<text x="90" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#087e8b">EXPERIENCE</text>
-<text x="490" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#b4541f">PLATFORM</text>
-<text x="890" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#6856a5">DATA</text>
-<path d="M224 224.3 L490 224.3" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
-<path d="M224 338 L349 338 Q357 338, 357 330 L357 251.7 Q357 243.7, 365 243.7 L490 243.7" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
-<path d="M565.3 263 L565.3 309" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
-<path d="M640.6 234 L890 234" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
-<path d="M640.6 234 L757.3 234 Q765.3 234, 765.3 242 L765.3 330 Q765.3 338, 773.3 338 L890 338" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
-<rect x="90" y="205" width="134" height="58" rx="13" fill="#fbfdff" stroke="#087e8b" stroke-width="2"/>
-<circle cx="110" cy="234" r="6" fill="#087e8b"/>
-<text x="125" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="58.1" lengthAdjust="spacingAndGlyphs">Web app</text>
-<rect x="90" y="309" width="134" height="58" rx="13" fill="#fbfdff" stroke="#087e8b" stroke-width="2"/>
-<circle cx="110" cy="338" r="6" fill="#087e8b"/>
-<text x="125" y="343" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="83.0" lengthAdjust="spacingAndGlyphs">Mobile app</text>
-<rect x="490" y="205" width="150.6" height="58" rx="13" fill="#fbfdff" stroke="#b4541f" stroke-width="2"/>
-<circle cx="510" cy="234" r="6" fill="#b4541f"/>
-<text x="525" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="99.6" lengthAdjust="spacingAndGlyphs">Checkout API</text>
-<rect x="490" y="309" width="150.6" height="58" rx="13" fill="#fbfdff" stroke="#b4541f" stroke-width="2"/>
-<circle cx="510" cy="338" r="6" fill="#b4541f"/>
-<text x="525" y="343" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="99.6" lengthAdjust="spacingAndGlyphs">Risk service</text>
-<rect x="890" y="205" width="150.6" height="58" rx="13" fill="#fbfdff" stroke="#6856a5" stroke-width="2"/>
-<circle cx="910" cy="234" r="6" fill="#6856a5"/>
-<text x="925" y="239" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="74.7" lengthAdjust="spacingAndGlyphs">Orders DB</text>
-<rect x="890" y="309" width="150.6" height="58" rx="13" fill="#fbfdff" stroke="#6856a5" stroke-width="2"/>
-<circle cx="910" cy="338" r="6" fill="#6856a5"/>
-<text x="925" y="343" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="99.6" lengthAdjust="spacingAndGlyphs">Event stream</text>
-<text x="357" y="217.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
-<text x="290.5" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
-<text x="572.3" y="290" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">score</text>
-<text x="765.3" y="227" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">write</text>
-<text x="827.7" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">publish</text>
+<rect x="87" y="170" width="180" height="230" rx="16" fill="none" stroke="#bfd1dc"/>
+<rect x="495" y="180" width="197" height="230" rx="16" fill="none" stroke="#bfd1dc"/>
+<rect x="919" y="170" width="194" height="230" rx="16" fill="none" stroke="#bfd1dc"/>
+<path d="M243 243 L519 243" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
+<path d="M243 347 L421 347 Q429 347, 429 339 L429 271 Q429 263, 437 263 L519 263" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
+<path d="M593.5 282 L593.5 328" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
+<path d="M668 243 L943 243" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
+<path d="M668 263 L708 263 Q716 263, 716 271 L716 339 Q716 347, 724 347 L943 347" fill="none" stroke="#597282" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#df-p1f8hc-arrow)"/>
+<text x="111" y="197" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#087e8b" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">EXPERIENCE</text>
+<text x="519" y="207" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#b4541f" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">PLATFORM</text>
+<text x="943" y="197" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#6856a5" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">DATA</text>
+<rect x="111" y="214" width="132" height="58" rx="13" fill="#fbfdff" stroke="#087e8b" stroke-width="2"/>
+<circle cx="131" cy="243" r="6" fill="#087e8b"/>
+<text x="146" y="248" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="62.5" lengthAdjust="spacingAndGlyphs">Web app</text>
+<rect x="111" y="318" width="132" height="58" rx="13" fill="#fbfdff" stroke="#087e8b" stroke-width="2"/>
+<circle cx="131" cy="347" r="6" fill="#087e8b"/>
+<text x="146" y="352" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="78.3" lengthAdjust="spacingAndGlyphs">Mobile app</text>
+<rect x="519" y="224" width="149" height="58" rx="13" fill="#fbfdff" stroke="#b4541f" stroke-width="2"/>
+<circle cx="539" cy="253" r="6" fill="#b4541f"/>
+<text x="554" y="258" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="97.5" lengthAdjust="spacingAndGlyphs">Checkout API</text>
+<rect x="519" y="328" width="149" height="58" rx="13" fill="#fbfdff" stroke="#b4541f" stroke-width="2"/>
+<circle cx="539" cy="357" r="6" fill="#b4541f"/>
+<text x="554" y="362" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="87.6" lengthAdjust="spacingAndGlyphs">Risk service</text>
+<rect x="943" y="214" width="146" height="58" rx="13" fill="#fbfdff" stroke="#6856a5" stroke-width="2"/>
+<circle cx="963" cy="243" r="6" fill="#6856a5"/>
+<text x="978" y="248" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="75.0" lengthAdjust="spacingAndGlyphs">Orders DB</text>
+<rect x="943" y="318" width="146" height="58" rx="13" fill="#fbfdff" stroke="#6856a5" stroke-width="2"/>
+<circle cx="963" cy="347" r="6" fill="#6856a5"/>
+<text x="978" y="352" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#102b3b" textLength="94.2" lengthAdjust="spacingAndGlyphs">Event stream</text>
+<text x="381" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
+<text x="381" y="339" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
+<text x="616.5" y="304.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">score</text>
+<text x="805.5" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">write</text>
+<text x="805.5" y="339" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#597282" stroke="#fbfdff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">publish</text>
 </svg>
