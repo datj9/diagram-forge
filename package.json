@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "A deterministic, polished diagram compiler for many visual types.",
+  "description": "A deterministic diagram compiler: JSON or Mermaid in, SVG, HTML, PNG or PDF out.",
   "keywords": [
     "diagram",
     "svg",

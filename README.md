@@ -2,16 +2,13 @@
 
 **Validated JSON in. Presentation-ready SVG out. Nothing else.**
 
-Diagram Forge compiles a small JSON model into a single self-contained HTML file
-(or raw SVG). It has no dependencies, no network calls, and produces
-byte-identical output for identical input — so diagrams live in git and run in CI
-like any other build artifact. It is deliberately small (~130 lines): one graph
-renderer for boxes-and-arrows shapes and one editorial renderer for timelines,
-matrices, and bars, dressed by four themes.
+Diagram Forge compiles a small JSON model, or a Mermaid flowchart or sequence
+diagram, into SVG, a self-contained HTML page, PNG or PDF. It makes no network
+calls and produces byte-identical output for identical input, so diagrams live in
+git and run in CI like any other build artifact.
 
-It is **not** a Mermaid replacement, not an auto-layout research project, and
-does no automatic layout for arbitrary graphs — it lays out grouped columns. What
-it does, it does predictably.
+It is **not** a full Mermaid replacement: it reads two Mermaid diagram kinds and
+ignores their styling, because the theme decides the look.
 
 ## See it in action
 
@@ -33,19 +30,35 @@ it does, it does predictably.
 
 ## What works today
 
-**12 model types across two layout engines:**
+**18 diagram types, each with its own drawing:**
 
-- **Graph** (7): `architecture`, `dataflow`, `workflow`, `sequence`,
-  `lifecycle`, `hierarchy`, `journey` — grouped nodes, curved connectors, arrows.
-- **Editorial** (5): `timeline`, `roadmap`, `comparison`, `matrix`, `chart` —
-  timeline dots, matrix cards, or horizontal value bars.
+| Type | Draws |
+|---|---|
+| `architecture` | grouped cards with routed connectors |
+| `dataflow` | sources, processes, stores and sinks, left to right |
+| `workflow` | swimlanes with decisions and start/end |
+| `sequence` | lifelines, messages, dashed replies |
+| `lifecycle` | states on a ring |
+| `hierarchy` | tidy tree |
+| `journey` | phases, steps and a satisfaction curve |
+| `timeline` | dated entries on an axis |
+| `roadmap` | phase columns or milestone cards |
+| `comparison` | side-by-side columns with bullet points |
+| `matrix`, `chart` | cards in a grid, value bars |
+| `gantt` | tasks, progress, dependencies, milestones |
+| `quadrant` | labelled points on a 2x2 |
+| `sankey` | weighted flows |
+| `er` | entities with crow's-foot relations |
+| `class` | UML classes and relations |
+| `c4` | context, container and component views |
 
-Several of the 12 types currently share a layout and differ mainly in naming and
-validation, not in visual treatment (tracked in
-[#16](https://github.com/datj9/diagram-forge/issues/16)).
+Graphs are laid out automatically with elkjs: groups become outlined columns, lines
+run at right angles around cards, and the page grows with the model. Text is
+measured with real Arial- and Georgia-compatible font widths.
 
 **Four themes** tuned for slides and docs, light and dark: `paper`, `midnight`,
-`ocean`, `ember`.
+`ocean`, `ember`. From code, `theme` also accepts your own validated tokens
+(colours, fonts, radii, strokes); start from `THEMES.paper`.
 
 **Validated before render.** Unknown types, missing titles, duplicate node ids,
 edges pointing at unknown nodes, and empty datasets fail loudly with a message —
@@ -53,15 +66,15 @@ not a blank canvas:
 
 ```bash
 $ node bin/diagram-forge.mjs check broken.json
-✗ Duplicate node id "api".
-✗ Edge web → cache references an unknown node.
+✗ Duplicate node id "api" at nodes[2].
+✗ edges[0] web → cache references an unknown node.
 
 $ node bin/diagram-forge.mjs check examples/product-architecture.json
 ✓ architecture: Checkout platform is structurally valid
 ```
 
 **Static, accessible SVG:** `role="img"` with linked `<title>` and `<desc>`. No
-scripts, no animation, no runtime dependency, no network request.
+scripts, no animation, no network request.
 
 ## Try it
 
@@ -72,6 +85,10 @@ open dist/product-architecture.html
 
 # or emit raw SVG
 node bin/diagram-forge.mjs render examples/product-architecture.json dist/product-architecture.svg --theme midnight
+
+# PNG for slides, PDF for print
+node bin/diagram-forge.mjs render examples/product-architecture.json dist/product-architecture.png --scale 3
+node bin/diagram-forge.mjs render examples/product-architecture.json dist/product-architecture.pdf
 
 # validate without rendering
 node bin/diagram-forge.mjs check examples/product-architecture.json
@@ -85,13 +102,46 @@ CLI behavior:
 - `--help` and `--version` print usage and the package version.
 - Use `-` as the input to read the model from stdin, or as the output to write
   to stdout.
-- Output files must end in `.html` or `.svg`; anything else is rejected.
+- Output files must end in `.html`, `.svg`, `.png` or `.pdf`. For stdout, pick one
+  with `--format`.
+- `--scale` (PNG only, default 2, max 10) sets pixels per diagram unit.
 - An existing output file is not overwritten unless you pass `--force`.
 - Unknown `--theme` values are rejected (valid: `paper`, `midnight`, `ocean`,
   `ember`).
 
-The library is importable too: `import { validate, render, document,
-supportedTypes, listThemes } from 'diagram-forge'`.
+PNG and PDF use the bundled Arimo and Gelasio fonts, which match the widths of
+Arial and Georgia. They cannot draw CJK or emoji; export stops and names those
+characters. Use SVG or HTML for them.
+
+The library is importable too:
+
+```js
+import { render, document, renderPng, renderPdf, validate, buildScene, importMermaid, modelSchema, THEMES } from 'diagram-forge';
+
+const svg = render(model, { theme: 'ocean' });
+const png = await renderPng(model, { scale: 3 });
+```
+
+### Import Mermaid
+
+```bash
+node bin/diagram-forge.mjs render flow.mmd flow.svg --title "Signup flow"
+node bin/diagram-forge.mjs import flow.mmd model.json   # convert once, then edit the JSON
+```
+
+`graph`, `flowchart` and `sequenceDiagram` are supported. Unknown syntax stops with
+a line number. Content that is understood but not drawn (notes, loops, dotted
+links) is listed as a warning on stderr. Flowchart direction and styling are
+ignored.
+
+### Editor completion
+
+```bash
+node bin/diagram-forge.mjs schema > diagram-forge.schema.json
+```
+
+Add `"$schema": "./diagram-forge.schema.json"` to a model. The schema cannot see
+unknown ids, duplicates or cycles, so run `check` as well.
 
 ## The model
 
@@ -108,42 +158,58 @@ supportedTypes, listThemes } from 'diagram-forge'`.
 }
 ```
 
-Graph types share the canonical `nodes` / `edges` model. Editorial types use
-`items`, `series`, or `rows` instead. See [`examples/`](examples).
+`architecture`, `dataflow`, `workflow`, `sequence`, `lifecycle`, `hierarchy` and
+`journey` share `nodes` / `edges`. `timeline`, `roadmap`, `comparison`, `matrix` and
+`chart` take 1 to 10 entries under `items`, `rows` or `series`. Optional extras:
 
-`timeline`, `roadmap`, `comparison`, `matrix`, and `chart` accept at most 10
-items; more than that is rejected with a validation error rather than squeezed
-onto the canvas.
+- `architecture`: an edge may loop back to its own node.
+- `workflow`: `node.kind` is `step`, `decision`, `start`, `end` or `store`; `group` is the lane.
+- `dataflow`: `node.kind` is `source`, `process`, `store` or `sink`.
+- `sequence`: `edge.kind: "reply"` is dashed; a message may go to its own sender.
+- `journey`: `node.score` from 1 to 5; `group` is the phase.
+- `hierarchy`: the first edge into a node is its tree edge, later ones are dashed; no cycles.
+- `timeline`: `item.date`. `roadmap`: `item.phase`, `item.date`. `comparison`: `item.points`.
 
-## Product architecture
+The other six have their own fields:
+
+- `gantt`: `tasks: [{ id?, label, start, end | days, section?, progress?, after?, milestone? }]`,
+  optional `today`. Dates are `YYYY-MM-DD`, `end` is inclusive.
+- `quadrant`: `xAxis` and `yAxis` as `{ low, high, label? }`, `quadrants` (top left, top right,
+  bottom left, bottom right), `items: [{ label, x, y }]` with x and y from 0 to 1.
+- `sankey`: `nodes`, `links: [{ from, to, value }]`; no cycles.
+- `er`: `entities: [{ id, label, attributes? }]`, `relations: [{ from, to, label?, cardinality }]`,
+  for example `"1:0..N"`.
+- `class`: `classes: [{ id, label, stereotype?, attributes?, methods? }]`,
+  `relations: [{ from, to, kind, label? }]`.
+- `c4`: `level`, `nodes: [{ id, label, kind, technology?, description?, boundary? }]`, `edges`.
+
+See [`examples/`](examples) for a full model of several types, and `schema` for every rule.
+
+## How it is built
 
 ```text
-JSON model → validate → type router → graph | editorial renderer → SVG
-                                                                    ↓
-                                            self-contained, presentable HTML
+JSON or Mermaid → validate → type registry → layout (pure) → Scene → SVG → HTML
+                                                                   → PNG, PDF
 ```
 
-The boundary is intentional: content semantics stay in the model; visual
-treatment lives in themes and renderers. The model is designed so a future
-importer *could* target it — translating Mermaid or draw.io into the model
-without inheriting their layout or styling.
+A layout returns a Scene: plain data that names theme tokens instead of colours.
+Adding a type means one layout file and one row in `lib/types/registry.mjs`.
 
 ## Not built yet
 
-These are on the roadmap, deliberately kept out of the feature list above:
-
-- [ ] Importers for Mermaid, draw.io, and Excalidraw.
-- [ ] Automatic type recommender and JSON schema files.
-- [ ] View modes, PNG/PDF export, and browser visual regression checks.
-- [ ] Authored style packs and a plugin API for new visual types.
+- [ ] Importers for draw.io and Excalidraw, and more Mermaid diagram kinds.
+- [ ] Automatic type recommender.
+- [ ] Browser visual regression checks.
+- [ ] A plugin API for types defined outside this repository.
 
 ## Requirements
 
-Node >= 20. Zero runtime dependencies. MIT licensed.
+Node >= 20. Layout uses `elkjs`, `d3-hierarchy` and `d3-sankey`. PNG and PDF use the
+optional packages `@resvg/resvg-js` and `pdfkit`; everything else works without them.
 
 ## Contributing
 
-`npm test` compares 21 pinned renders byte-for-byte against `test/golden/`. After
+`npm test` compares pinned renders byte-for-byte against `test/golden/`. After
 an intentional output change, run `npm run test:update-golden`, review the diff, and
 regenerate the two gallery SVGs:
 
@@ -151,6 +217,9 @@ regenerate the two gallery SVGs:
 node bin/diagram-forge.mjs render examples/product-architecture.json docs/gallery/product-architecture.svg --theme midnight --force
 node bin/diagram-forge.mjs render examples/launch-roadmap.json docs/gallery/launch-roadmap.svg --theme ocean --force
 ```
+
+To check a change the way a user would see it, follow
+`.claude/skills/verify-diagram-forge/SKILL.md`.
 
 A CI workflow draft lives in `docs/ci/test.yml`; copy it to
 `.github/workflows/test.yml` to enable it.
